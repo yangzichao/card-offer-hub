@@ -8,9 +8,10 @@ function updateEnrollmentStatus(account, offer, status) {
 
 // One offer, one card, one request slot. The slot enforces the minimum gap from
 // the previous response, so nothing overlaps and nothing retries on its own.
-// Resolves with the status of every HTTP 200 answer, including a declined or
-// unconfirmed one; the caller decides whether the run continues. Transport
-// failures (HTTP errors, 429, timeouts, Stop) still reject.
+// Resolves with the answer ({ status, code, httpStatus }) to every HTTP 200
+// response, including a declined or unconfirmed one, and to an HTTP 400 refusal
+// body; the caller decides whether the run continues. Other failures (other HTTP
+// errors, 429, timeouts, Stop) still reject.
 function enrollPlannedOffer({ account, offer }) {
     return withRequestSlot(async observe => {
         assertWhitelisted(account.token);
@@ -28,9 +29,9 @@ function enrollPlannedOffer({ account, offer }) {
             throw new Error('Could not save pending enrollment state. No enrollment request was sent.');
         }
         try {
-            const status = await sendEnrollmentRequest(account.token, offer.id, observe);
-            updateEnrollmentStatus(account, offer, status);
-            return status;
+            const answer = await sendEnrollmentRequest(account.token, offer.id, observe);
+            updateEnrollmentStatus(account, offer, answer.status);
+            return answer;
         } catch (error) {
             if (offer.status === 'ELIGIBLE' && !(error instanceof RateLimited) && !(error instanceof RequestStopped)) {
                 updateEnrollmentStatus(account, offer, 'UNCONFIRMED');

@@ -1,5 +1,14 @@
 class RequestStopped extends Error {}
 class RateLimited extends Error {}
+// A non-2xx answer other than 429. The parsed JSON body, if there was one, is
+// kept so a caller can recognize an explicit answer about one request.
+class HttpStatusError extends Error {
+    constructor(status, payload) {
+        super(`HTTP ${status}. No automatic retry was made.`);
+        this.status = status;
+        this.payload = payload;
+    }
+}
 
 function requireActiveRequest() {
     if (state.cancelRequested) throw new RequestStopped('Stopped. No further requests will be sent.');

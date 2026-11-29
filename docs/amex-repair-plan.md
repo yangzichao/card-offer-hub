@@ -1,5 +1,16 @@
 # Amex Offer Lite 修复记录
 
+## 1.11.1：单个 Offer 的 HTTP 400 不再停掉 Add all
+
+- 现场（2026-11-29，1.11.0）：Add all 计划 137 个，结果是 1 个加上、2 个被拒，第 4 个请求返回 HTTP 400，整轮停下，状态栏显示 `HTTP 400. No automatic retry was made. 1 offers added · 2 declined by Amex.`，剩下的一个都没发。
+- 根因：Amex 对单个 Offer 的拒绝有时用 HTTP 400 返回，响应体和 HTTP 200 的拒绝结构一样，是明确的单条回答。2025-11 抓包里有 10 个这样的 400：`{ isEnrolled: false, explanationCode: "PZN2001", explanationMessage: "Invalid or Missing CampaignId/OfferId", returnMessage: "Data Error", code: 400 }`。旧代码只看状态码，所有非 2xx 都按传输失败停整轮。
+- 修复：HTTP 400 且响应体是 `isEnrolled: false`、卡和 Offer 都对得上时，记为这个 Offer 被拒（FAILED，`PZN4107` 仍记 On another card），然后继续下一个。每个 Offer 只发一次。被拒的 Offer 要等下一次手动点击才会换到下一张卡。调速按普通失败处理，不当作限流。
+- 安全阀：连续 3 个 HTTP 400 拒绝且还有剩余时暂停，剩下的保持可添加。连续出现 400 更像是 Amex 不再接受这个请求格式，不能把整个队列都发出去被拒。其他回答（成功、HTTP 200 拒绝、已在另一张卡、未确认）会把计数清零。
+- 不变的：401、403、5xx 等其他 HTTP 错误，没有 `isEnrolled: false` 的 400，网络故障、超时、非 JSON、429、Stop 和存储故障仍停整轮。
+- 状态栏的被拒数量后面带上 Amex 的简短代码，例如 `2 declined by Amex (PZN2001, no code)`；Activity 记为 `FAILED (HTTP 400, isEnrolled=false, PZN2001)`。只显示形如 `PZN2001` 的代码，不显示服务器的自由文本。
+- 2025-11 那 10 个 PZN2001 全是 `type: CARD` 的优惠（旧 v3.4 脚本会去加），当前版本只加 `MERCHANT` 且 `ctaType: MODAL` 的优惠。这次现场 400 的响应体旧版没有记录，代码是什么、为什么被拒还不知道，见「待现场验证」第 10 条。
+- 验证：新增 `tests/amex/enrollment-continuation.test.cjs` 的 5 个用例和 `tests/amex/enrollment-response.test.cjs` 的 8 个用例；`tests/amex/browser-enrollment-continuation.cjs` 加了一个 HTTP 400 的 Offer。把识别函数改成永远返回 null（即旧行为）后，6 个新用例失败。
+
 ## 1.6.5：Amex 的限流被浏览器藏成 "Failed to fetch"
 
 - 现象：Add all 跑一段后自己停下，状态栏是 `Failed to fetch N offers added.`；马上再点 Add all，常常第一个请求就失败，显示 `0 offers added`。
@@ -113,10 +124,11 @@
 3. 拖动排序后确认 Offer 卡片上的 Goes to 指向预期的卡，再用 Add all offers 实际跑一轮，核对 Activity 的逐次 isEnrolled 结果。v4.x 里「同一个 Offer 只成功一张卡」现在是设计行为，不再是判断接口是否接受多卡的线索；本地回归只能证明请求调度与确认处理。
 4. 用户切换 Amex 登录账户后，使用 Force refresh card list 更新当前会话的卡目录；当前版本不主动监听登录变化。whitelist 和优先级都按精确卡片 token 匹配，未实测 Amex 是否在某些会话变化后更换 token，不按同名卡片猜测匹配。调度范围是本页脚本，不控制 Amex 网站自身请求或其他标签页。
 5. 更新到 1.6.4 后点一次 Refresh cards，确认已注销的卡从列表消失、仍有效的附属卡保留。
-6. 用 Add all 实跑一轮，核对 Activity 里 ON_OTHER_CARD 和 FAILED 的 explanationCode，以及面板统计是否和 Amex 页面一致。HTTP 200 里除 `PZN4107` 外的拒绝代码目前没有样本；2025-11 抓包里的 `PZN2001` 是 HTTP 400，仍按 HTTP 错误停止。
+6. 用 Add all 实跑一轮，核对 Activity 里 ON_OTHER_CARD 和 FAILED 的 explanationCode，以及面板统计是否和 Amex 页面一致。HTTP 200 里除 `PZN4107` 外的拒绝代码目前没有样本；2025-11 抓包里的 `PZN2001` 是 HTTP 400，1.11.1 起按单条拒绝记录并继续。
 7. 当前版本每个 Offer 只发一张卡，PZN4107 在这种情况下的实际频率未知。它只说明这个 Offer 已在某张卡上，脚本不知道是哪张，可能是不在 whitelist 或没扫描到的卡。
 8. 更新到 1.6.5 后用 Add all 实跑。撞上限流时状态栏应显示 "Amex stopped answering…"，面板出现冷却倒计时，**Automatic request speed** 里的间隔翻倍。可以在 DevTools 的 Network 里确认那个失败请求的状态是 429，Console 里会有对应的 CORS 报错。
 9. Amex 的限流阈值和窗口长度未知。2 分钟冷却和翻倍后的间隔够不够，要看实跑时是否反复停下；**Save debug log** 导出的日志能看出每次停下前发了多少请求、间隔多少。
+10. 更新到 1.11.1 后再跑 Add all，看状态栏被拒数量后面的代码，以及 Activity 里 `HTTP 400` 那几行。要确认的是：2026-11-29 那次 400 的代码是不是 `PZN2001`；HTTP 200 的两个拒绝是什么代码；400 是零散出现，还是集中在同一张卡上连续出现。可能的原因有两种，都还没验证：一是保存的扫描太旧，Offer 已过期或下架，重新扫描后应该减少；二是卡片层面的限制，同一张卡会连续被拒。如果是后者，连续 3 个 400 就暂停会让用户反复点击，需要改成跳过这张卡。
 
 ## 迁移历史
 

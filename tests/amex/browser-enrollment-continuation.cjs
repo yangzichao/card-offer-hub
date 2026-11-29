@@ -17,6 +17,10 @@ const enrollmentAnswers = {
     books: { isEnrolled: false },
     market: null
 };
+// Amex refuses some single offers with HTTP 400 and an explicit body (2025-11 HAR).
+const http400Answers = {
+    expired: { isEnrolled: false, explanationMessage: 'Invalid or Missing CampaignId/OfferId', returnMessage: 'Data Error', explanationCode: 'PZN2001', code: 400 }
+};
 
 async function run() {
     const browser = await chromium.launch({ headless: true });
@@ -40,19 +44,22 @@ async function run() {
             }
             const payload = request.postDataJSON();
             let response;
+            let status = 200;
             if (request.url().includes('CreateCardAccountOfferEnrollment')) {
                 enrollmentRequests.push(payload.identifier);
-                response = enrollmentAnswers[payload.identifier] || confirmation(payload.identifier);
+                if (http400Answers[payload.identifier]) status = 400;
+                response = http400Answers[payload.identifier] || enrollmentAnswers[payload.identifier] || confirmation(payload.identifier);
             } else if (payload.requestType === 'OFFERSHUB_LANDING') {
                 response = hubResponse('recommendedOffers', [
                     rawOffer('cafe', 'NOT_ENROLLED', { title: 'Example Café' }),
                     rawOffer('books', 'NOT_ENROLLED', { title: 'Example Bookstore' }),
-                    rawOffer('market', 'NOT_ENROLLED', { title: 'Example Market' })
+                    rawOffer('market', 'NOT_ENROLLED', { title: 'Example Market' }),
+                    rawOffer('expired', 'NOT_ENROLLED', { title: 'Example Expired' })
                 ]);
             } else {
                 response = hubResponse('addedToCardViewAll', []);
             }
-            await route.fulfill({ contentType: 'application/json', body: JSON.stringify(response) });
+            await route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(response) });
         });
         await page.goto('https://global.americanexpress.com/offers');
         await page.evaluate(() => {
@@ -84,8 +91,8 @@ async function run() {
 
         await page.getByRole('button', { name: 'Add all offers', exact: true }).click();
         await advanceUntil(/^Enrollment complete/);
-        assert.deepEqual(enrollmentRequests.sort(), ['books', 'cafe', 'market'], 'the run continues past both non-additions, once each');
-        assert.equal(await status.innerText(), 'Enrollment complete. 1 offers added · 1 already on another card · 1 declined by Amex.');
+        assert.deepEqual(enrollmentRequests.sort(), ['books', 'cafe', 'expired', 'market'], 'the run continues past every non-addition, once each');
+        assert.equal(await status.innerText(), 'Enrollment complete. 1 offers added · 1 already on another card · 2 declined by Amex (PZN2001, no code).');
 
         await showAllOffers(page);
         const onOtherCard = page.getByRole('button', { name: 'Added on another card', exact: true });
@@ -98,9 +105,9 @@ async function run() {
         await page.screenshot({ path: resolve(screenshotDirectory, 'amex-enrollment-continuation.png') });
 
         await page.clock.runFor(60000);
-        assert.equal(enrollmentRequests.length, 3, 'no automatic retry after the run');
+        assert.equal(enrollmentRequests.length, 4, 'no automatic retry after the run');
         assert.deepEqual(errors, []);
-        console.log('PASS: canceled cards hidden, Add all continues past an on-another-card answer and a decline, each sent once, with distinct labels.');
+        console.log('PASS: canceled cards hidden, Add all continues past an on-another-card answer, a decline and an HTTP 400 refusal, each sent once, with distinct labels.');
     } finally {
         await browser.close();
     }

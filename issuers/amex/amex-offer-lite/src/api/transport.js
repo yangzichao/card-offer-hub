@@ -24,8 +24,9 @@ async function sendJsonRequest(url, { body, accountToken, source = 'WEB', observ
             throw new RateLimited('HTTP 429: this run stopped. No automatic retry will be made.');
         }
         if (!response.ok) {
-            try { await response.json(); } catch { /* Keep the HTTP failure even for a non-JSON error page. */ }
-            throw new Error(`HTTP ${response.status}. No automatic retry was made.`);
+            let payload;
+            try { payload = await response.json(); } catch { /* Keep the HTTP failure even for a non-JSON error page. */ }
+            throw new HttpStatusError(response.status, payload);
         }
         let payload;
         try {

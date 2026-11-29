@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Card Offer Hub — All Banks
 // @namespace    https://github.com/yangzichao/card-offer-hub
-// @version      1.11.0
+// @version      1.11.1
 // @description  All seven Card Offer Hub tools in one install; manual scanning and activation on the matching bank or store website
 // @author       Zichao Yang
 // @match        https://*.americanexpress.com/*
@@ -1911,7 +1911,7 @@ return readIssuerSavedResults;
     }
 return readIssuerSavedResults;
 })() }];
-const HUB_RELEASE_VERSION = "1.11.0";
+const HUB_RELEASE_VERSION = "1.11.1";
 // Read the existing snapshots directly; search never copies them into another store.
 function hubReadSavedResults() {
     const records = [], coverage = [];
@@ -2258,14 +2258,14 @@ function dispatchIssuer(configuration, startIssuer) {
 }
 
 // --- Issuer dispatches ---
-dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://global.americanexpress.com/offers","version":"1.11.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*americanexpress\\.com/.*$"],"patterns":["^https://global\\.americanexpress\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://global.americanexpress.com/offers","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*americanexpress\\.com/.*$"],"patterns":["^https://global\\.americanexpress\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
 // --- Issuer body: amex-offer-lite ---
 (function () {
     'use strict';
 
     // Source: core/state.js
     const SETTINGS = Object.freeze({
-        version: "1.11.0", capabilities: {"activation":true,"scope":"card"}, workflow: "amex-combination",
+        version: "1.11.1", capabilities: {"activation":true,"scope":"card"}, workflow: "amex-combination",
         requestGapMs: 500,
         rateLimitCooldownMs: 120000,
         requestTimeoutMs: 30000,
@@ -2709,6 +2709,15 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
     // Source: api/requests.js
     class RequestStopped extends Error {}
     class RateLimited extends Error {}
+    // A non-2xx answer other than 429. The parsed JSON body, if there was one, is
+    // kept so a caller can recognize an explicit answer about one request.
+    class HttpStatusError extends Error {
+        constructor(status, payload) {
+            super(`HTTP ${status}. No automatic retry was made.`);
+            this.status = status;
+            this.payload = payload;
+        }
+    }
 
     function requireActiveRequest() {
         if (state.cancelRequested) throw new RequestStopped('Stopped. No further requests will be sent.');
@@ -2786,8 +2795,9 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
                 throw new RateLimited('HTTP 429: this run stopped. No automatic retry will be made.');
             }
             if (!response.ok) {
-                try { await response.json(); } catch { /* Keep the HTTP failure even for a non-JSON error page. */ }
-                throw new Error(`HTTP ${response.status}. No automatic retry was made.`);
+                let payload;
+                try { payload = await response.json(); } catch { /* Keep the HTTP failure even for a non-JSON error page. */ }
+                throw new HttpStatusError(response.status, payload);
             }
             let payload;
             try {
@@ -2978,31 +2988,59 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         return response.isEnrolled === true ? 'ENROLLED' : 'UNCONFIRMED';
     }
 
+    // Only a short code is logged or shown, never free text from the server.
+    function cardEnrollmentExplanationCode(response) {
+        const code = response?.explanationCode;
+        return typeof code === 'string' && /^[A-Z0-9_-]{1,20}$/.test(code) ? code : '';
+    }
+
     function cardEnrollmentEvidence(response) {
         if (response?.isEnrolled === true) return 'isEnrolled=true';
         if (response?.isEnrolled === false) {
-            // Only a short code is logged, never free text from the server.
-            const code = response.explanationCode;
-            return `isEnrolled=false${typeof code === 'string' && /^[A-Z0-9_-]{1,20}$/.test(code) ? `, ${code}` : ''}`;
+            const code = cardEnrollmentExplanationCode(response);
+            return `isEnrolled=false${code ? `, ${code}` : ''}`;
         }
         return `isEnrolled ${response?.isEnrolled === undefined ? 'missing' : 'has an invalid type'}`;
     }
 
-    // Source: api/enrollment.js
-    function enrollOffer(accountToken, offerId) {
-        return withRequestSlot(observe => sendEnrollmentRequest(accountToken, offerId, observe));
+    // Amex refuses some single offers with HTTP 400 and the same explicit body as an
+    // HTTP 200 refusal, e.g. { isEnrolled: false, explanationCode: 'PZN2001',
+    // explanationMessage: 'Invalid or Missing CampaignId/OfferId', code: 400 } in the
+    // 2025-11 HAR. That answers one offer and says nothing about the session, so it
+    // is a decline (never a success) and the run moves on. Returns that body, or null
+    // for every other failure, which still ends the run.
+    function cardEnrollmentRefusalWithHttp400(error, accountToken, offerIdentifier) {
+        if (!(error instanceof HttpStatusError) || error.status !== 400 || error.payload?.isEnrolled !== false) return null;
+        const status = cardEnrollmentStatus(error.payload, accountToken, offerIdentifier);
+        return status === 'FAILED' || status === 'ON_OTHER_CARD' ? error.payload : null;
     }
 
+    // Source: api/enrollment.js
+    function enrollOffer(accountToken, offerId) {
+        return withRequestSlot(observe => sendEnrollmentRequest(accountToken, offerId, observe)).then(answer => answer.status);
+    }
+
+    // Resolves with { status, code, httpStatus } for every explicit answer: any HTTP
+    // 200 body, or an HTTP 400 refusal body. Every other failure rejects.
     async function sendEnrollmentRequest(accountToken, offerId, observe) {
-        const response = await sendJsonRequest(`${SETTINGS.functionsBase}/${CARD_ENROLLMENT_ENDPOINT}`, {
-            accountToken,
-            body: cardEnrollmentBody(accountToken, offerId), observe,
-            validateResponse: payload => cardEnrollmentStatus(payload, accountToken, offerId) === 'ENROLLED'
-        });
+        let response;
+        let httpStatus = 200;
+        try {
+            response = await sendJsonRequest(`${SETTINGS.functionsBase}/${CARD_ENROLLMENT_ENDPOINT}`, {
+                accountToken,
+                body: cardEnrollmentBody(accountToken, offerId), observe,
+                validateResponse: payload => cardEnrollmentStatus(payload, accountToken, offerId) === 'ENROLLED'
+            });
+        } catch (error) {
+            response = cardEnrollmentRefusalWithHttp400(error, accountToken, offerId);
+            if (!response) throw error;
+            httpStatus = 400;
+            observe('failure');
+        }
         const status = cardEnrollmentStatus(response, accountToken, offerId);
         const cardName = state.accounts.find((account) => account.token === accountToken)?.cardName || 'Selected card';
-        log(`${cardName}: ${status} (${cardEnrollmentEvidence(response)}).`);
-        return status;
+        log(`${cardName}: ${status} (${httpStatus === 400 ? 'HTTP 400, ' : ''}${cardEnrollmentEvidence(response)}).`);
+        return { status, code: cardEnrollmentExplanationCode(response), httpStatus };
     }
 
     // Source: workflows/runner.js
@@ -3186,9 +3224,10 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
 
     // One offer, one card, one request slot. The slot enforces the minimum gap from
     // the previous response, so nothing overlaps and nothing retries on its own.
-    // Resolves with the status of every HTTP 200 answer, including a declined or
-    // unconfirmed one; the caller decides whether the run continues. Transport
-    // failures (HTTP errors, 429, timeouts, Stop) still reject.
+    // Resolves with the answer ({ status, code, httpStatus }) to every HTTP 200
+    // response, including a declined or unconfirmed one, and to an HTTP 400 refusal
+    // body; the caller decides whether the run continues. Other failures (other HTTP
+    // errors, 429, timeouts, Stop) still reject.
     function enrollPlannedOffer({ account, offer }) {
         return withRequestSlot(async observe => {
             assertWhitelisted(account.token);
@@ -3206,9 +3245,9 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
                 throw new Error('Could not save pending enrollment state. No enrollment request was sent.');
             }
             try {
-                const status = await sendEnrollmentRequest(account.token, offer.id, observe);
-                updateEnrollmentStatus(account, offer, status);
-                return status;
+                const answer = await sendEnrollmentRequest(account.token, offer.id, observe);
+                updateEnrollmentStatus(account, offer, answer.status);
+                return answer;
             } catch (error) {
                 if (offer.status === 'ELIGIBLE' && !(error instanceof RateLimited) && !(error instanceof RequestStopped)) {
                     updateEnrollmentStatus(account, offer, 'UNCONFIRMED');
@@ -3224,17 +3263,33 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
     }
 
     // Source: workflows/enrollment-outcomes.js
-    // Tallies one Add run by the status each HTTP 200 answer produced. Only ENROLLED
+    // Tallies one Add run by the status each explicit answer produced. Only ENROLLED
     // counts as added; the others are reported separately, never as a success.
+    // Declines keep Amex's short explanation codes so the summary says why.
     function createEnrollmentTally() {
-        return { ENROLLED: 0, ON_OTHER_CARD: 0, FAILED: 0, UNCONFIRMED: 0 };
+        return { ENROLLED: 0, ON_OTHER_CARD: 0, FAILED: 0, UNCONFIRMED: 0, declineCodes: new Map() };
+    }
+
+    function recordEnrollmentAnswer(tally, { status, code }) {
+        tally[status]++;
+        if (status === 'FAILED' && code) tally.declineCodes.set(code, (tally.declineCodes.get(code) || 0) + 1);
+    }
+
+    // " (PZN2001 ×2, no code)"; nothing when no decline carried a code.
+    function enrollmentDeclineCodes(tally) {
+        const label = (code, count) => count > 1 ? `${code} ×${count}` : code;
+        const labels = [...tally.declineCodes].map(([code, count]) => label(code, count));
+        if (!labels.length) return '';
+        const withoutCode = tally.FAILED - [...tally.declineCodes.values()].reduce((sum, count) => sum + count, 0);
+        if (withoutCode > 0) labels.push(label('no code', withoutCode));
+        return ` (${labels.join(', ')})`;
     }
 
     function enrollmentTallySummary(tally) {
         return [
             `${tally.ENROLLED} offers added`,
             tally.ON_OTHER_CARD ? `${tally.ON_OTHER_CARD} already on another card` : '',
-            tally.FAILED ? `${tally.FAILED} declined by Amex` : '',
+            tally.FAILED ? `${tally.FAILED} declined by Amex${enrollmentDeclineCodes(tally)}` : '',
             tally.UNCONFIRMED ? `${tally.UNCONFIRMED} unconfirmed; scan to check them` : ''
         ].filter(Boolean).join(' · ') + '.';
     }
@@ -3242,9 +3297,13 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
     // Source: workflows/enrollment.js
     // Adds every planned offer in one unattended run: one request at a time, the
     // minimum gap between them, no retries, and a stop that takes effect immediately.
-    // An explicit per-offer answer (declined, already on another card) never ends the
-    // run; transport failures, 429, Stop and storage errors still do.
+    // An explicit per-offer answer (declined, already on another card, including an
+    // HTTP 400 refusal) never ends the run; other HTTP errors, transport failures,
+    // 429, Stop and storage errors still do.
     const CONSECUTIVE_UNCONFIRMED_PAUSE = 3;
+    // One HTTP 400 refusal is about that offer. Several in a row look like a request
+    // Amex no longer accepts, so the run pauses before refusing the whole queue.
+    const CONSECUTIVE_HTTP_400_PAUSE = 3;
 
     async function startEnrollment(groupKey = null) {
         if (!SETTINGS.capabilities.activation || state.busy || Date.now() < state.cooldownUntil) return;
@@ -3253,21 +3312,27 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         state.enrollmentProgress = { total: plan.length, completed: 0 };
         const tally = createEnrollmentTally();
         let consecutiveUnconfirmed = 0;
+        let consecutiveHttp400 = 0;
         return runAmexAction('enroll', async () => {
             log(`Adding ${plan.length} offers one at a time via ${CARD_ENROLLMENT_ENDPOINT}, `
                 + `${SETTINGS.requestGapMs / 1000}s apart, across ${new Set(plan.map(({ account }) => account.token)).size} cards.`);
             for (const plannedOffer of plan) {
-                const status = await enrollPlannedOffer(plannedOffer);
-                tally[status]++;
+                const answer = await enrollPlannedOffer(plannedOffer);
+                recordEnrollmentAnswer(tally, answer);
                 state.enrollmentProgress.completed++;
                 renderControls();
                 // Unconfirmed answers are not explicit. Several in a row suggest the
                 // response format changed, so pause before the whole queue turns unknown.
-                consecutiveUnconfirmed = status === 'UNCONFIRMED' ? consecutiveUnconfirmed + 1 : 0;
+                consecutiveUnconfirmed = answer.status === 'UNCONFIRMED' ? consecutiveUnconfirmed + 1 : 0;
+                consecutiveHttp400 = answer.httpStatus === 400 ? consecutiveHttp400 + 1 : 0;
                 const remaining = plan.length - state.enrollmentProgress.completed;
                 if (consecutiveUnconfirmed >= CONSECUTIVE_UNCONFIRMED_PAUSE && remaining > 0) {
                     throw new Error(`Paused: Amex did not confirm ${CONSECUTIVE_UNCONFIRMED_PAUSE} offers in a row; `
                         + `${remaining} offers were not attempted. Scan to check the unconfirmed ones before adding again.`);
+                }
+                if (consecutiveHttp400 >= CONSECUTIVE_HTTP_400_PAUSE && remaining > 0) {
+                    throw new Error(`Paused: Amex refused ${CONSECUTIVE_HTTP_400_PAUSE} offers in a row with HTTP 400; `
+                        + `${remaining} offers were not attempted. Scan, then add again.`);
                 }
             }
             setStatus(`Enrollment complete. ${enrollmentTallySummary(tally)}`);
@@ -3625,7 +3690,7 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
 // --- End issuer body: amex-offer-lite ---
 });
 
-dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"https://deals.merchant-rewards.com/","version":"1.11.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*bankofamerica\\.com/.*$","^https://deals\\.merchant-rewards\\.com/.*$"],"patterns":["^https://deals\\.merchant-rewards\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"https://deals.merchant-rewards.com/","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*bankofamerica\\.com/.*$","^https://deals\\.merchant-rewards\\.com/.*$"],"patterns":["^https://deals\\.merchant-rewards\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
 // --- Issuer body: bofa-offer-lite ---
 (function () {
     'use strict';
@@ -3633,7 +3698,7 @@ dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"htt
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"account"}, workflow: "account",
-        id: "bofa-offer-lite", name: "BankAmeriDeals Lite", version: "1.11.0",
+        id: "bofa-offer-lite", name: "BankAmeriDeals Lite", version: "1.11.1",
         gapMilliseconds: 500, timeoutMilliseconds: 45000, pageSize: 24,
         defaultCooldownMilliseconds: 300000
     };
@@ -3995,7 +4060,7 @@ dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"htt
 // --- End issuer body: bofa-offer-lite ---
 });
 
-dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://secure.chase.com/web/auth/dashboard","version":"1.11.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*chase\\.com/.*$"],"patterns":["^https://secure\\.chase\\.com/.*$"],"runAt":"document-start","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://secure.chase.com/web/auth/dashboard","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*chase\\.com/.*$"],"patterns":["^https://secure\\.chase\\.com/.*$"],"runAt":"document-start","noFrames":true}, function (GM_getValue, GM_setValue) {
 // --- Issuer body: chase-offer-lite ---
 (function () {
     'use strict';
@@ -4003,7 +4068,7 @@ dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://sec
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"card"}, workflow: "per-card",
-        id: "chase-offer-lite", name: "Chase Offer Lite", version: "1.11.0",
+        id: "chase-offer-lite", name: "Chase Offer Lite", version: "1.11.1",
         gapMilliseconds: 500, timeoutMilliseconds: 45000,
         defaultCooldownMilliseconds: 300000
     };
@@ -4802,7 +4867,7 @@ dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://sec
 // --- End issuer body: chase-offer-lite ---
 });
 
-dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://online.citi.com/US/nga/products-offers/merchantoffers","version":"1.11.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*citi\\.com/.*$"],"patterns":["^https://online\\.citi\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://online.citi.com/US/nga/products-offers/merchantoffers","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*citi\\.com/.*$"],"patterns":["^https://online\\.citi\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
 // --- Issuer body: citi-offer-lite ---
 (function () {
     'use strict';
@@ -4810,7 +4875,7 @@ dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://onlin
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"card"}, workflow: "per-card",
-        id: "citi-offer-lite", name: "Citi Offer Lite", version: "1.11.0",
+        id: "citi-offer-lite", name: "Citi Offer Lite", version: "1.11.1",
         apiBase: '/gcgapi/prod/public/v1',
         retrievePath: '/digital/customers/creditCards/merchantOffers/retrieve',
         enrollmentPath: '/digital/customers/creditCards/accounts/rewards/specialOffers/enrollMerchantOffer',
@@ -5381,7 +5446,7 @@ dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://onlin
 // --- End issuer body: citi-offer-lite ---
 });
 
-dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://www.kroger.com/savings/cl/coupons/","version":"1.11.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*kroger\\.com/.*$"],"patterns":["^https://www\\.kroger\\.com/.*$"],"runAt":"document-start","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://www.kroger.com/savings/cl/coupons/","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*kroger\\.com/.*$"],"patterns":["^https://www\\.kroger\\.com/.*$"],"runAt":"document-start","noFrames":true}, function (GM_getValue, GM_setValue) {
 // --- Issuer body: kroger-coupon-lite ---
 (function () {
     'use strict';
@@ -5389,7 +5454,7 @@ dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"account"}, workflow: "account",
-        id: "kroger-coupon-lite", name: "Kroger Coupon Lite", version: "1.11.0",
+        id: "kroger-coupon-lite", name: "Kroger Coupon Lite", version: "1.11.1",
         origin: 'https://www.kroger.com',
         gapMilliseconds: 500, timeoutMilliseconds: 30000,
         defaultCooldownMilliseconds: 300000,
@@ -5851,7 +5916,7 @@ dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://
 // --- End issuer body: kroger-coupon-lite ---
 });
 
-dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://onlinebanking.usbank.com/digital/servicing/dominjection/cashback-deals","version":"1.11.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*usbank\\.com/.*$"],"patterns":["^https://onlinebanking\\.usbank\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://onlinebanking.usbank.com/digital/servicing/dominjection/cashback-deals","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*usbank\\.com/.*$"],"patterns":["^https://onlinebanking\\.usbank\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
 // --- Issuer body: usbank-offer-lite ---
 (function () {
     'use strict';
@@ -5859,7 +5924,7 @@ dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"account"}, workflow: "account",
-        id: "usbank-offer-lite", name: "US Bank Offer Lite", version: "1.11.0",
+        id: "usbank-offer-lite", name: "US Bank Offer Lite", version: "1.11.1",
         endpoint: '/digital/api/customer-management/graphql/v2',
         gapMilliseconds: 500, timeoutMilliseconds: 45000,
         defaultCooldownMilliseconds: 300000
@@ -6327,7 +6392,7 @@ dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://
 // --- End issuer body: usbank-offer-lite ---
 });
 
-dispatchIssuer({"id":"wellsfargo-offer-lite","label":"Wells Fargo","offersUrl":"https://web.secure.wellsfargo.com/auth/deals-portal","version":"1.11.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*wellsfargo\\.com/.*$"],"patterns":["^https://web\\.secure\\.wellsfargo\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"wellsfargo-offer-lite","label":"Wells Fargo","offersUrl":"https://web.secure.wellsfargo.com/auth/deals-portal","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*wellsfargo\\.com/.*$"],"patterns":["^https://web\\.secure\\.wellsfargo\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
 // --- Issuer body: wellsfargo-offer-lite ---
 (function () {
     'use strict';
@@ -6335,7 +6400,7 @@ dispatchIssuer({"id":"wellsfargo-offer-lite","label":"Wells Fargo","offersUrl":"
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"account"}, workflow: "account",
-        id: "wellsfargo-offer-lite", name: "Wells Fargo Offer Lite", version: "1.11.0",
+        id: "wellsfargo-offer-lite", name: "Wells Fargo Offer Lite", version: "1.11.1",
         retrievePath: '/deals-portal/as/getDeals', enrollmentPath: '/deals-portal/as/activateCLDeal',
         gapMilliseconds: 500, timeoutMilliseconds: 45000, defaultCooldownMilliseconds: 300000
     };

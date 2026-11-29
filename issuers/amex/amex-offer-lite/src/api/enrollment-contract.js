@@ -34,12 +34,29 @@ function cardEnrollmentStatus(response, accountToken, offerIdentifier) {
     return response.isEnrolled === true ? 'ENROLLED' : 'UNCONFIRMED';
 }
 
+// Only a short code is logged or shown, never free text from the server.
+function cardEnrollmentExplanationCode(response) {
+    const code = response?.explanationCode;
+    return typeof code === 'string' && /^[A-Z0-9_-]{1,20}$/.test(code) ? code : '';
+}
+
 function cardEnrollmentEvidence(response) {
     if (response?.isEnrolled === true) return 'isEnrolled=true';
     if (response?.isEnrolled === false) {
-        // Only a short code is logged, never free text from the server.
-        const code = response.explanationCode;
-        return `isEnrolled=false${typeof code === 'string' && /^[A-Z0-9_-]{1,20}$/.test(code) ? `, ${code}` : ''}`;
+        const code = cardEnrollmentExplanationCode(response);
+        return `isEnrolled=false${code ? `, ${code}` : ''}`;
     }
     return `isEnrolled ${response?.isEnrolled === undefined ? 'missing' : 'has an invalid type'}`;
+}
+
+// Amex refuses some single offers with HTTP 400 and the same explicit body as an
+// HTTP 200 refusal, e.g. { isEnrolled: false, explanationCode: 'PZN2001',
+// explanationMessage: 'Invalid or Missing CampaignId/OfferId', code: 400 } in the
+// 2025-11 HAR. That answers one offer and says nothing about the session, so it
+// is a decline (never a success) and the run moves on. Returns that body, or null
+// for every other failure, which still ends the run.
+function cardEnrollmentRefusalWithHttp400(error, accountToken, offerIdentifier) {
+    if (!(error instanceof HttpStatusError) || error.status !== 400 || error.payload?.isEnrolled !== false) return null;
+    const status = cardEnrollmentStatus(error.payload, accountToken, offerIdentifier);
+    return status === 'FAILED' || status === 'ON_OTHER_CARD' ? error.payload : null;
 }
