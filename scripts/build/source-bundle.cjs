@@ -44,8 +44,9 @@ function readBundleSection(absolutePath, sourceLabel, constants) {
 // Bank modules are private IIFEs inside the one published userscript.
 function bundleIssuerBody(script, releaseVersion) {
     const constants = buildConstants(script, releaseVersion);
+    const offlineReaders = [script.savedResultsSource, script.savedCreditsSource];
     const sections = [
-        ...script.sources.filter(source => source !== script.savedResultsSource).map((source) =>
+        ...script.sources.filter(source => !offlineReaders.includes(source)).map((source) =>
             readBundleSection(join(script.toolDirectory, 'src', source), source, constants))
     ];
     const publishedText = `(function () {\n    'use strict';\n\n${sections.join('\n\n')}\n})();\n`;
@@ -67,10 +68,11 @@ function bundleSharedRuntime(scripts, releaseManifest) {
     return output;
 }
 
-function bundleSavedResultsReader(script, releaseVersion) {
-    const source = readBundleSection(join(script.toolDirectory, 'src', script.savedResultsSource),
-        `${script.issuer}/${script.savedResultsSource}`, buildConstants(script, releaseVersion));
-    return `(function () {\n${source}\nreturn readIssuerSavedResults;\n})()`;
+// A saved-data reader runs on every bank's page, outside its own bank's IIFE.
+function bundleOfflineReader(script, sourcePath, readerName, releaseVersion) {
+    const source = readBundleSection(join(script.toolDirectory, 'src', sourcePath),
+        `${script.issuer}/${sourcePath}`, buildConstants(script, releaseVersion));
+    return `(function () {\n${source}\nreturn ${readerName};\n})()`;
 }
 
-module.exports = { bundleIssuerBody, bundleSharedRuntime, bundleSavedResultsReader, buildConstants, BUNDLE_INDENT };
+module.exports = { bundleIssuerBody, bundleSharedRuntime, bundleOfflineReader, buildConstants, BUNDLE_INDENT };

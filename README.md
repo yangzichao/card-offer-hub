@@ -6,7 +6,7 @@
 
 <!-- published-scripts:start -->
 
-**[安装 / 更新 Card Offer Hub 1.11.1](https://raw.githubusercontent.com/yangzichao/card-offer-hub/main/dist/card-offer-hub-all.user.js)** — 唯一安装包，包含下列 7 家银行。
+**[安装 / 更新 Card Offer Hub 1.12.0](https://raw.githubusercontent.com/yangzichao/card-offer-hub/main/dist/card-offer-hub-all.user.js)** — 唯一安装包，包含下列 7 家银行。
 
 安装一次，覆盖银行主域名和所有子域名；网银显示操作面板，其他页面提供 Offers 入口和缓存搜索。所有银行共用一个发布版本。[地址匹配说明](docs/website-matching.md)
 
@@ -32,13 +32,15 @@
 
 **Export all** 把全部已保存优惠（含详情和条款）下载成 JSON，本机 AI agent 用 `npm run -s offers -- --query "<商户>"` 或仓库内的 `card-offers` skill 读取。详见[优惠导出与本地 AI 读取](docs/offer-export.md)。
 
-六家银行使用统一的浅色界面，按每卡、账户和 Amex 组合三种业务模型组织流程。Citi 选卡后可直接 **Add saved offers** 使用缓存添加，或 **Refresh & add offers** 刷新后自动添加。搜索只改变列表，批量添加始终处理已选范围。详见[统一操作流程](docs/unified-workflow.md)和[面板 UI/UX 重设计](docs/ui-redesign.md)。
+六家银行使用统一的浅色界面，按每卡、账户和 Amex 组合三种业务模型组织流程。Citi 选卡后可直接 **Add saved offers** 使用缓存添加，或 **Refresh & add offers** 刷新后自动添加。搜索只改变列表，批量添加始终处理已选范围。详见[统一操作流程](docs/unified-workflow.md)、[面板 UI/UX 重设计](docs/ui-redesign.md)和[面板精简](docs/panel-simplification.md)。
+
+**Card credits** 跟踪各张卡还没用完的 statement credit，快到期时在每家银行的面板上提醒，也可以导出成日历提醒。Amex 点一次按钮读取，其他银行手动添加。详见[未用 Credit 跟踪与提醒](docs/credit-tracking.md)。
 
 面板可以按住表头拖到任意位置，每家银行记住自己的位置；键盘可用方向键移动，Home 回到右下角。详见[拖动面板](docs/panel-drag.md)。
 
 请求速度按银行自动学习并保存在本地：从响应后 1 秒开始，稳定后小步提速，遇到 429 减速并保留冷却；下次点击沿用上次经验。无需调参数，始终串行、手动开始，失败不自动重试。详见[自动调速算法](docs/adaptive-pacing.md)。
 
-实测后可展开 **Automatic request speed → Save debug log** 下载调速日志；最近 200 条记录保存在本机，刷新后仍可导出，不包含账户或登录凭证。详见[调试日志说明](docs/debug-logs.md)。
+实测后可展开 **Speed & logs → Save debug log** 下载调速日志；最近 200 条记录保存在本机，刷新后仍可导出，不包含账户或登录凭证。详见[调试日志说明](docs/debug-logs.md)。
 
 ## 安装与更新
 
@@ -53,7 +55,7 @@
 ```text
 issuers/<issuer>/<tool>/   # 银行模块：无版本号的清单 + src/ 分模块源码 + README
 shared/                    # 银行间共享模块，按需引用
-bundles/all/               # 唯一发布清单、版本号、本地路由和跨银行搜索
+bundles/all/               # 唯一发布清单、版本号、本地路由、跨银行搜索和 credit 跟踪
 scripts/build/             # 零依赖构建：清单 -> 合并 -> dist/
 scripts/offers/            # 读取导出的优惠 JSON，供本地 AI agent 使用
 dist/                      # 发布产物，Tampermonkey 实际抓取的文件；由构建生成，不要手改

@@ -98,8 +98,11 @@ async function run() {
         const onOtherCard = page.getByRole('button', { name: 'Added on another card', exact: true });
         assert.equal(await onOtherCard.count(), 1);
         assert.equal(await onOtherCard.isDisabled(), true);
-        assert.equal(await page.getByText('Gold · TEST A · (10001) · On another card', { exact: true }).count(), 1);
-        assert.equal(await page.getByText('Amex says it is already on another of your cards · no other card will be used for this offer', { exact: true }).count(), 1);
+        assert.equal(await page.getByText('Amex says it is already on another of your cards', { exact: true }).count(), 1);
+        const cardStatus = page.getByText('Gold · TEST A · (10001) · On another card', { exact: true });
+        assert.equal(await cardStatus.isVisible(), false, 'per-card status is folded');
+        await page.locator('.offer').filter({ has: onOtherCard }).locator('.offer-counts').click();
+        assert.equal(await cardStatus.isVisible(), true);
         assert.equal(await page.getByRole('button', { name: 'Added', exact: true }).count(), 1);
         assert.equal(await page.getByRole('button', { name: 'Add all offers', exact: true }).isDisabled(), true, 'nothing is left to retry');
         await page.screenshot({ path: resolve(screenshotDirectory, 'amex-enrollment-continuation.png') });

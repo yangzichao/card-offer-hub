@@ -40,10 +40,7 @@ function renderPanel() {
     const blocked = state.busy || Boolean(state.storageError);
     panel.getElementById('status').textContent = state.status;
     panel.getElementById('storage-error').textContent = state.storageError;
-    const scopeOffers = state.offers.filter(offer => state.selected.has(offer.accountId));
-    const newCount = offerWorkflow.preview().length;
-    const activatedCount = scopeOffers.filter(offer => offer.status === 'ACTIVATED').length;
-    panel.getElementById('counts').textContent = `${newCount} available · ${activatedCount} added`;
+    hubRenderScopeSummary(panel, { selected: state.accounts.filter(card => state.selected.has(card.accountId)).length, total: state.accounts.length });
     const cards = panel.getElementById('cards');
     cards.replaceChildren();
     if (!state.accounts.length) {

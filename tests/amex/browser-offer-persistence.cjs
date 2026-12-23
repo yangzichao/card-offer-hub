@@ -89,7 +89,7 @@ async function run() {
         await page.getByRole('searchbox').fill('Shared offer');
         assert.equal(await page.locator('.offer-counts').textContent(), 'Eligible on 2 cards · Added on 0 · Seen on 2');
         assert.equal(await page.getByRole('button', { name: 'Add', exact: true }).isEnabled(), true);
-        assert.match(await page.locator('.offer-target').textContent(), /^Goes to Test card-a · 1 other eligible card is skipped$/);
+        assert.match(await page.locator('.offer-target').textContent(), /^Goes to Test card-a$/);
         const screenshotDirectory = resolve(__dirname, '../../work/browser');
         mkdirSync(screenshotDirectory, { recursive: true });
         await page.screenshot({ path: resolve(screenshotDirectory, 'restored-offers.png') });
@@ -100,7 +100,7 @@ async function run() {
         await reload();
         await page.getByRole('searchbox').fill('Shared offer');
         assert.equal(await page.locator('.offer-counts').textContent(), 'Eligible on 1 cards · Added on 1 · Seen on 2');
-        assert.match(await page.locator('.offer-target').textContent(), /^Already on Test card-a · no other card will be used/);
+        assert.match(await page.locator('.offer-target').textContent(), /^Already on Test card-a$/);
         assert.equal(await page.getByRole('button', { name: 'Added', exact: true }).isDisabled(), true);
         assert.equal(await page.locator('#saved-offers-status').textContent(), scanTimestamp);
         assert.equal(requests.length, 5);
@@ -135,7 +135,7 @@ async function run() {
         assert.equal(requests.length, 11);
         assert.equal(await page.getByRole('button', { name: 'Rescan to verify', exact: true }).isDisabled(), true);
         assert.equal(await page.locator('.badge.unconfirmed').count(), 1);
-        assert.match(await page.locator('.offer-target').textContent(), /^Unconfirmed on Test card-a · no other card will be used/);
+        assert.match(await page.locator('.offer-target').textContent(), /^Unconfirmed on Test card-a$/);
         assert.deepEqual(errors, []);
         console.log('PASS: offers/counts/timestamps restore after document reload with zero API requests, cached offers can enroll, per-card confirmations persist, failed refresh retains results, manual refresh replaces data, and interrupted enrollments restore as unconfirmed (Amex and GM simulated).');
     } finally {

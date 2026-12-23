@@ -36,6 +36,8 @@ function installHubBankEntry(configuration) {
     };
     panel.append(header, content);
     root.append(style, panel);
+    // After the header exists: a credit about to expire is announced right below it.
+    actions.append(hubMountCredits(root, configuration));
     decorateHubPanel(root, configuration.version);
     // Same key as the bank's own panel, so a moved panel stays put across its pages.
     hubEnablePanelDrag(root, { storage: hubIssuerStorage(configuration), storageKey: `${configuration.id}:panel-position` });

@@ -89,7 +89,7 @@ async function main() {
         await page.keyboard.press('Shift+ArrowRight');
         const stepped = await box(page, host);
         assert.deepEqual([stepped.left - expanded.left, stepped.top - expanded.top], [64, -16]);
-        for (let press = 0; press < 4; press++) await page.keyboard.press('ArrowDown');
+        for (let press = 0; press < 8; press++) await page.keyboard.press('ArrowDown');
         const moved = await box(page, host);
         assert.equal(moved.bottom, 892, 'a tall panel stops 8px above the bottom edge');
         await flush();

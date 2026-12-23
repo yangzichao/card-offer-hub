@@ -11,5 +11,6 @@ function mountPanel() {
     document.body.appendChild(host);
     state.panel = panel;
     panel.querySelector('.hub-search-rule').textContent = 'Both actions add across your selected cards, including offers hidden by search.';
+    hubMountSessionKeepAliveControl(panel, { onToggle: toggleSessionKeepAlive });
     renderPanel();
 }

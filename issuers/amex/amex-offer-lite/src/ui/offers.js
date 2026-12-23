@@ -1,20 +1,25 @@
 function offerTargetLine(group, plannedOffer) {
-    if (plannedOffer) {
-        const otherEligibleCards = new Set(group.accounts
-            .filter(({ account, offer }) => offer.status === 'ELIGIBLE' && account.token !== plannedOffer.account.token)
-            .map(({ account }) => account.token)).size;
-        return element('p', `Goes to ${plannedOffer.account.cardName}`
-            + (otherEligibleCards ? ` · ${otherEligibleCards} other eligible ${otherEligibleCards === 1 ? 'card is' : 'cards are'} skipped` : ''),
-        'offer-target');
-    }
+    if (plannedOffer) return element('p', `Goes to ${plannedOffer.account.cardName}`, 'offer-target');
     const settledCard = group.accounts.find(({ offer }) => ['ENROLLED', 'ON_OTHER_CARD', 'UNCONFIRMED'].includes(offer.status));
     if (!settledCard) return null;
-    const settledText = {
+    return element('p', {
         ENROLLED: `Already on ${settledCard.account.cardName}`,
         ON_OTHER_CARD: 'Amex says it is already on another of your cards',
         UNCONFIRMED: `Unconfirmed on ${settledCard.account.cardName}`
-    }[settledCard.offer.status];
-    return element('p', `${settledText} · no other card will be used for this offer`, 'offer-target');
+    }[settledCard.offer.status], 'offer-target');
+}
+
+// Per-card status stays one click away, so a shared offer is not seven lines tall.
+function offerCardDetails(accounts) {
+    const counts = offerGroupCounts(accounts);
+    const details = element('details');
+    details.append(element('summary', `Eligible on ${counts.eligibleCards} cards · Added on ${counts.enrolledCards} · Seen on ${counts.seenCards}`, 'offer-counts'));
+    const badges = element('div', '', 'badges');
+    for (const { account, offer } of accounts) {
+        badges.append(element('span', `${account.cardName} · ${offerBadgeLabel(offer)}`, `badge ${offer.status.toLowerCase()}`));
+    }
+    details.append(badges);
+    return details;
 }
 
 function offerBadgeLabel(accountOffer) {
@@ -45,7 +50,7 @@ function renderOffers() {
     // Allocate once for the whole list; every tile reads its own card from the plan.
     const plannedByOffer = new Map(enrollmentPlan().map((plannedOffer) => [plannedOffer.offer.groupKey, plannedOffer]));
     const summary = uiElement('offer-summary');
-    if (summary) summary.textContent = filteredOfferSummary(groups, groups.filter(group => plannedByOffer.has(group.offer.groupKey)).length);
+    if (summary) summary.textContent = scanCoverageSummary();
     const savedStatus = uiElement('saved-offers-status');
     const scanTimes = selectedAccounts().map((account) => state.offerScanTimes.get(account.token)).filter((time) => time > 0);
     savedStatus.textContent = state.savedOffersError || (scanTimes.length
@@ -71,19 +76,14 @@ function renderOffers() {
         const title = element('div', '', 'offer-title');
         title.append(element('strong', offer.name));
         title.append(offerEnrollButton(group, plannedOffer));
-        item.append(title, element('p', offer.description, 'muted'));
-        item.append(hubOfferWorthLabel(reward, 'p'));
-        const counts = offerGroupCounts(accounts);
-        item.append(element('p', `Eligible on ${counts.eligibleCards} cards · Added on ${counts.enrolledCards} · Seen on ${counts.seenCards}`, 'offer-counts'));
+        const facts = element('div', '', 'offer-facts');
+        facts.append(hubOfferWorthLabel(reward, 'span'));
+        if (offer.expiry) facts.append(element('span', offer.expiry));
+        item.append(title, element('p', offer.description, 'muted'), facts);
         const target = offerTargetLine(group, plannedOffer);
         if (target) item.append(target);
-        if (offer.expiry) item.append(element('p', offer.expiry, 'muted'));
         if (!offer.enrollable) item.append(element('p', 'Informational offer · open Amex to view its terms.', 'muted'));
-        const badges = element('div', '', 'badges');
-        for (const { account, offer: accountOffer } of accounts) {
-            badges.append(element('span', `${account.cardName} · ${offerBadgeLabel(accountOffer)}`, `badge ${accountOffer.status.toLowerCase()}`));
-        }
-        item.append(badges);
+        item.append(offerCardDetails(accounts));
         list.append(item);
     }
 }

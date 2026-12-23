@@ -19,8 +19,10 @@ function dispatchIssuer(configuration, startIssuer) {
         if (window[guardKey]) return;
         window[guardKey] = true;
         const storage = hubIssuerStorage(configuration);
-        startIssuer(storage.get, storage.set);
-        installHubSearchLauncher(configuration);
+        // A bank offers its own clickable actions to hub-level dialogs by name.
+        const issuerActions = {};
+        startIssuer(storage.get, storage.set, (name, action) => { issuerActions[name] = action; });
+        installHubSearchLauncher(configuration, issuerActions);
     };
     // Chase must observe native requests before the page scripts run. The other
     // adapters need a parsed document for their panels, with no timer or request.

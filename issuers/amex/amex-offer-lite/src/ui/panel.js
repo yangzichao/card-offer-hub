@@ -26,8 +26,8 @@ function createUI() {
     panelRoot.id = PANEL_ELEMENT_ID;
     const shadow = panelRoot.attachShadow({ mode: 'open' });
     const scope = `<div class="actions hub-scope-actions"><button id="btn-detect" aria-label="Detect cards">Detect cards</button><button id="btn-refresh-cards" aria-label="Refresh cards">Refresh cards</button></div>
-        <p id="whitelist-summary" class="muted"></p><div id="card-list" class="cards"></div>
-        <p class="muted hub-fine-print">Drag cards or use the arrows to change priority.</p><p id="saved-cards-status" class="muted hub-fine-print" role="status"></p>`;
+        <p id="whitelist-summary" class="muted hub-fine-print"></p><div id="card-list" class="cards"></div>
+        <p id="saved-cards-status" class="storage-error hub-fine-print" role="alert"></p>`;
     let markup = hubWorkflowMarkup(scope, { bank: 'Amex', template: offerWorkflow, offerView: true });
     for (const [from, to] of Object.entries({ body: 'content', scan: 'btn-scan', stop: 'btn-stop', search: 'input-search', add: 'btn-enroll-all', offers: 'offer-list', counts: 'offer-summary', 'workspace-cache': 'saved-offers-status' })) {
         markup = markup.replace(`id="${from}"`, `id="${to}"`);
@@ -55,14 +55,13 @@ function createUI() {
     toggle.id = 'btn-toggle';
     toggle.onclick = () => { state.minimized = !state.minimized; persistViewSettings(); renderControls(); };
     const footer = shadow.querySelector('footer');
-    const activity = element('details');
-    activity.append(element('summary', 'Activity'));
     const logs = element('div', '', 'logs');
     logs.id = 'logs';
-    activity.append(logs);
+    at('hub-speed-and-logs').append(logs);
     const cooldown = element('p', '', 'muted');
     cooldown.id = 'cooldown';
-    footer.append(cooldown, activity);
+    footer.append(cooldown);
+    hubMountSessionKeepAliveControl(shadow, { onToggle: toggleSessionKeepAlive });
     decorateHubPanel(shadow, SETTINGS.version);
     hubEnablePanelDrag(shadow, { storage: amexStorage, storageKey: `${__USERSCRIPT_ID__}:panel-position` });
     shadow.getElementById('btn-toggle').setAttribute('aria-label', 'Minimize Amex panel');

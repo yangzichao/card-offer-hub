@@ -22,7 +22,7 @@ test('the same offer with different per-card identifiers groups and counts disti
     assert.equal(harness.enrollmentCandidates().length, 2);
     assert.deepEqual(Array.from(harness.enrollmentPlan(), ({ account }) => account.token), [],
         'card-c already has this offer, so no other card takes it again');
-    assert.match(harness.filteredOfferSummary(groups, harness.enrollmentPlan().length), /1 distinct offers · 1 eligible · 0 planned on one card each · 2 eligible cards/);
+    assert.equal(harness.scanCoverageSummary(), '', 'complete scans need no coverage note');
 });
 
 test('whitespace does not split a shared offer but different rewards or terms do', () => {
@@ -59,7 +59,7 @@ test('partial observed eligibility is visible without implying zero eligibility 
     const group = harness.groupedOffers()[0];
     assert.equal(harness.offerGroupCounts(group.accounts).eligibleCards, 1);
     assert.equal(harness.offerGroupCounts(group.accounts).addable, 0);
-    assert.match(harness.filteredOfferSummary([group], harness.enrollmentPlan().length), /Coverage: 0\/2 cards fully scanned — counts so far/);
+    assert.equal(harness.scanCoverageSummary(), '0 of 2 cards fully scanned — counts so far.');
 });
 
 test('per-offer eligibility counts cards once even if a card contains duplicate group entries', () => {

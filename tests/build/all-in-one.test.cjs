@@ -37,7 +37,7 @@ test('all-in-one embeds every exact issuer body with a single install and update
 // timing, frame boundaries and storage collisions without mocking issuer APIs.
 function probe(url, readyState = 'loading', inFrame = false) {
     let source = published;
-    source = source.replace('installHubSearchLauncher(configuration);', '');
+    source = source.replace('installHubSearchLauncher(configuration, issuerActions);', '');
     source = source.replace('() => installHubBankEntry(configuration)', '() => entries.push(configuration.id)');
     for (const script of scripts) {
         const issuerBody = bundleIssuerBody(script, manifest.version);

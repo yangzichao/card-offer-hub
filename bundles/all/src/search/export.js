@@ -26,15 +26,8 @@ function hubBuildOfferExport(saved, exportedAt) {
 function hubOfferExportFileName(exportedAt) {
     return `${HUB_OFFER_EXPORT_FORMAT}-${new Date(exportedAt).toISOString().replace(/[:.]/g, '-')}.json`;
 }
-// Same download path as the pacing debug log: a Blob link the user clicked for.
 function hubDownloadOfferExport(saved, exportedAt = Date.now()) {
-    const file = new Blob([JSON.stringify(hubBuildOfferExport(saved, exportedAt), null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(file);
-    const link = hubNode('a');
-    link.href = url;
-    link.download = hubOfferExportFileName(exportedAt);
-    document.body.append(link);
-    try { link.click(); }
-    finally { link.remove(); URL.revokeObjectURL(url); }
-    return link.download;
+    const fileName = hubOfferExportFileName(exportedAt);
+    hubDownloadTextFile(fileName, JSON.stringify(hubBuildOfferExport(saved, exportedAt), null, 2), 'application/json');
+    return fileName;
 }

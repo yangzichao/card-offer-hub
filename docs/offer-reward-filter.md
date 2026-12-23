@@ -39,6 +39,7 @@
   - Added：已添加（Amex 含 On another card）。
   - All：再加上 Skipped（不符合条件、过期、informational）。
   - tab 只影响列表显示，不影响添加队列。To add 空了时提示 "Nothing left to add. See All for the other N offers."
+- 下面三个下拉框和无标价开关收在 **Filter & sort** 里，标题写出生效的条件，例如 `Filter & sort · Total $20+`。
 - **Minimum total cash back**：Any total / Total $5+ / $10+ / $20+ / $50+ / $100+。
 - **Minimum percent back**：Any rate / Rate 3%+ / 5%+ / 10%+ / 15%+ / 20%+。存档里的值不在预设里时也会显示成一个选项。
 - **Sort offers**：Best value first（默认，总额高的在前，再比比例）/ Highest rate first / Bank order。未知值排最后。
@@ -50,7 +51,7 @@
 ## 添加时跳过被藏的优惠
 
 - 规则在 `createHubWorkflow` 的 `keepInPlan`（`shared/workflows/controller.js`）里，按钮计数（`preview()`）和添加队列（`plan()`）都经过它，所以六家所有添加入口一致：Add all、Chase / Citi 的 Add saved offers 和 Refresh & add offers、Amex 的 Add all、US Bank 的 Select all 与 Add selected offers（之前勾选、后来被藏的也跳过）。
-- 最低金额把能加的全藏了时，按钮计数为 0，按钮下写明原因："Your minimum value hides all N offers you could add. Lower it below to add them."（`skippedCount()`）。
+- 最低金额把能加的全藏了时，按钮计数为 0，按钮下写明原因："Your minimum value hides all N offers you could add. Lower it under Filter & sort to add them."（`skippedCount()`）。
 - 想加小的：把最低金额调回 Any 再点一次添加。效果就是先加大的、再加小的。
 - `keepInPlan` 只能从模板计划里去掉优惠，不能加进别的。Amex 先按卡片优先级分配，再过滤：被藏的组整组跳过，不会改投到优先级更低的卡（同一组的描述相同，金额也相同）。
 - 已开始的任务不受选项变化影响：`assertAction` 对照的是过滤前的计划，跑到一半改门槛不会中断，也不会改变本轮队列，和搜索一样。

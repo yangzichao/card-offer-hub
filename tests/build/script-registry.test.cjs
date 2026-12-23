@@ -127,3 +127,12 @@ test('workflow declarations are required, registered, and compatible with bank s
         assert.ok(script.sharedModules.includes('workflows/per-card/planner.js'));
     });
 });
+
+test('savedCreditsSource is optional, and must be its own registered file', () => {
+    withFixture({}, ['main.js'], directory => assert.equal(readScriptManifest(directory).savedCreditsSource, null));
+    withFixture({ sources: ['main.js', 'credits.js'], savedCreditsSource: 'credits.js' }, ['main.js', 'credits.js'],
+        directory => assert.equal(readScriptManifest(directory).savedCreditsSource, 'credits.js'));
+    for (const manifest of [{ savedCreditsSource: 'missing.js' }, { savedResultsSource: 'main.js', savedCreditsSource: 'main.js' }]) {
+        withFixture(manifest, ['main.js'], directory => assert.throws(() => readScriptManifest(directory), /savedCreditsSource/));
+    }
+});

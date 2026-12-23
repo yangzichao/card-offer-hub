@@ -32,4 +32,6 @@ function renderChaseActions(panel) {
     reason.hidden = !reason.textContent;
     hubRenderTaskProgress(panel, { busy: Boolean(state.busy), completed: state.completed, total: state.total });
     hubRenderSearchControls(panel);
+    renderHubSessionKeepAliveControl(panel, chaseSessionKeepAlive.getStatus(),
+        { startBlockedReason: state.storageError ? 'Resolve the storage error before keeping the session signed in.' : '' });
 }

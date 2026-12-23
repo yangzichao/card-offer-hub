@@ -5,6 +5,7 @@ const { resolve } = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const { hubResponse } = require('./fixtures/synthetic-offers.cjs');
 const { createBrowserStorageFixture } = require('./helpers/browser-storage.cjs');
+const { openCardPicker } = require('../helpers/browser-disclosures.cjs');
 
 const userscript = readPublishedIssuerSource('amex-offer-lite');
 const rawAccount = (token) => ({ account_token: token, product: { description: `Test ${token}` } });
@@ -39,6 +40,7 @@ async function run() {
         const mountUserscript = async () => {
             await storageFixture.restore();
             await page.addScriptTag({ content: userscript });
+            await openCardPicker(page);
         };
         const reloadUserscript = async () => {
             await storageFixture.flush();
@@ -56,7 +58,7 @@ async function run() {
         await checkbox('card-a').check();
         await storageFixture.flush();
         assert.equal(requests.length, 0);
-        assert.match(await page.locator('#saved-cards-status').textContent(), /Saved in Tampermonkey/);
+        assert.equal(await page.locator('#saved-cards-status').textContent(), '', 'a successful save needs no message');
 
         // This is a real document reload, with no card data in the new document.
         await reloadUserscript();

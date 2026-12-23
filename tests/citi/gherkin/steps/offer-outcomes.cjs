@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const { Then } = require('@cucumber/cucumber');
+const { openCardPicker } = require('../../../helpers/browser-disclosures.cjs');
 
 function enrollments(fixture) {
     return fixture.requests.filter(request => request.url.endsWith('/enrollMerchantOffer'));
@@ -47,6 +48,7 @@ Then('no disabled-action explanation is visible', async function () {
 });
 
 Then('all loaded cards are selected', async function () {
+    await openCardPicker(this.fixture.page);
     assert.equal(await this.fixture.page.getByRole('checkbox', { checked: true }).count(), this.fixture.bankState.cards.length);
 });
 Then('no enrollment request was repeated', function () {

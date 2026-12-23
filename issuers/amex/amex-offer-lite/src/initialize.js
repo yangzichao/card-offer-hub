@@ -10,4 +10,5 @@ if (window.top === window.self && !window[installGuardKey]) {
         if (!panelRoot?.isConnected) createUI();
     }).observe(document.documentElement, { childList: true, subtree: true });
     setInterval(refreshTimers, 1000);
+    registerIssuerAction('checkCredits', { blockedReason: creditCheckBlockedReason, start: startCreditCheck, stop: cancelRun });
 }

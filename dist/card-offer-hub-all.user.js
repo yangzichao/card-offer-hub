@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Card Offer Hub — All Banks
 // @namespace    https://github.com/yangzichao/card-offer-hub
-// @version      1.11.1
+// @version      1.12.0
 // @description  All seven Card Offer Hub tools in one install; manual scanning and activation on the matching bank or store website
 // @author       Zichao Yang
 // @match        https://*.americanexpress.com/*
@@ -63,22 +63,22 @@
     .hub-search-launcher::before{content:'';flex:none;width:12px;height:12px;background:currentColor;-webkit-mask:var(--hub-search-icon) center/contain no-repeat;mask:var(--hub-search-icon) center/contain no-repeat}.hub-offers-link::after{content:'→';content:'→'/'';color:var(--hub-muted)}
     .cards{margin:4px -8px 0}.card{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:var(--hub-radius-sm);overflow-wrap:anywhere}label.card{cursor:pointer}label.card:hover,.cards>.card:hover{background:var(--hub-hover)}section>label.card{margin:6px -8px 0}.card-info{min-width:0;flex:1}
     .hub-command{position:sticky;top:0;z-index:2;margin:-4px -16px 0;padding:8px 16px 12px;background:var(--hub-surface);box-shadow:0 1px 0 var(--hub-line)}.hub-primary-actions{margin:0}.hub-primary-actions>button{flex:1 1 auto}
-    .hub-action-reason{margin:10px 0 0;padding:8px 10px;border-radius:var(--hub-radius-sm);background:var(--hub-canvas);color:var(--hub-ink-soft);font-size:12px}
+    .hub-action-reason{margin:8px 0 0;color:var(--hub-muted);font-size:12px}
     .hub-progress{position:relative;height:4px;margin:10px 0 0;border-radius:99px;background:var(--hub-hover);overflow:hidden}.hub-progress>span{position:absolute;top:0;bottom:0;left:0;width:var(--hub-progress,0%);border-radius:inherit;background:var(--hub-accent);transition:width .3s ease}.hub-progress.indeterminate>span{width:35%;animation:hub-progress-sweep 1.3s ease-in-out infinite}
     @keyframes hub-progress-sweep{from{left:-35%}to{left:100%}}
     .hub-status:not(:empty),.hub-storage-error:not(:empty){margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--hub-line-strong);border-radius:0 var(--hub-radius-sm) var(--hub-radius-sm) 0;background:var(--hub-canvas);color:var(--hub-ink);font-size:12px;overflow-wrap:anywhere}.hub-storage-error:not(:empty){border-left-color:var(--hub-danger);background:var(--hub-danger-bg);color:var(--hub-danger)}
     .hub-search-field{position:relative;margin:12px 0 0}.hub-search-field::before{content:'';position:absolute;left:11px;top:11px;width:14px;height:14px;background:var(--hub-muted);-webkit-mask:var(--hub-search-icon) center/contain no-repeat;mask:var(--hub-search-icon) center/contain no-repeat;pointer-events:none}
     input[type=search]{width:100%;height:36px;padding:0 12px 0 32px;border:1px solid var(--hub-line-strong);border-radius:var(--hub-radius-sm);background:var(--hub-canvas);color:var(--hub-ink);-webkit-appearance:none;appearance:none}input[type=search]:hover{border-color:var(--hub-muted)}input[type=search]:focus{background:var(--hub-surface)}input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}.hub-search-field:has(.hub-clear-search:not([hidden]))>input{padding-right:92px}
     .hub-clear-search{position:absolute;right:4px;top:4px;height:28px;min-height:28px;padding:0 8px;border-color:transparent;background:transparent;color:var(--hub-muted);font-size:11.5px}.hub-clear-search:not(:disabled):hover{border-color:transparent;color:var(--hub-ink)}
-    .hub-search-rule{font-size:11.5px;margin:6px 0 0}.hub-view{margin:10px 0 0}.hub-view [hidden]{display:none}.hub-view-tabs{display:flex;gap:2px;padding:2px;border:1px solid var(--hub-line);border-radius:10px;background:var(--hub-canvas)}.hub-view-tab{position:relative;flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:30px;padding:3px 6px;border-radius:8px;color:var(--hub-ink-soft);font-size:12px;font-weight:550;white-space:nowrap;cursor:pointer}.hub-view-tab:hover{color:var(--hub-ink)}.hub-view-tab input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.hub-view-tab:has(input:checked){background:var(--hub-surface);color:var(--hub-ink);box-shadow:0 1px 2px #16181c1f,0 0 0 1px var(--hub-line)}.hub-view-tab:has(input:focus-visible){outline:2px solid var(--hub-accent);outline-offset:1px}.hub-view-count{min-width:18px;padding:0 5px;border-radius:99px;background:var(--hub-hover);color:var(--hub-muted);font-size:11px;line-height:1.5;font-variant-numeric:tabular-nums;text-align:center}.hub-view-tab:has(input:checked) .hub-view-count{background:var(--hub-tint);color:var(--hub-accent-strong)}.hub-view-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.hub-view-options select{flex:1 1 96px;min-width:0;min-height:30px;padding:3px 8px;font-size:12px;cursor:pointer}.hub-view-keep{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:12px;color:var(--hub-ink-soft);cursor:pointer}.hub-view-keep input{margin:0}.hub-view-summary{margin:6px 0 0;font-size:11.5px}.hub-counts{margin:10px 0 0;font-size:12px;font-variant-numeric:tabular-nums}
+    .hub-search-rule{font-size:11.5px;margin:6px 0 0}.hub-view{margin:10px 0 0}.hub-view [hidden]{display:none}.hub-view-tabs{display:flex;gap:2px;padding:2px;border:1px solid var(--hub-line);border-radius:10px;background:var(--hub-canvas)}.hub-view-tab{position:relative;flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:30px;padding:3px 6px;border-radius:8px;color:var(--hub-ink-soft);font-size:12px;font-weight:550;white-space:nowrap;cursor:pointer}.hub-view-tab:hover{color:var(--hub-ink)}.hub-view-tab input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.hub-view-tab:has(input:checked){background:var(--hub-surface);color:var(--hub-ink);box-shadow:0 1px 2px #16181c1f,0 0 0 1px var(--hub-line)}.hub-view-tab:has(input:focus-visible){outline:2px solid var(--hub-accent);outline-offset:1px}.hub-view-count{min-width:18px;padding:0 5px;border-radius:99px;background:var(--hub-hover);color:var(--hub-muted);font-size:11px;line-height:1.5;font-variant-numeric:tabular-nums;text-align:center}.hub-view-tab:has(input:checked) .hub-view-count{background:var(--hub-tint);color:var(--hub-accent-strong)}.hub-view-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.hub-view-options select{flex:1 1 96px;min-width:0;min-height:30px;padding:3px 8px;font-size:12px;cursor:pointer}.hub-view-keep{display:flex;align-items:center;gap:7px;margin:8px 0 0;font-size:12px;color:var(--hub-ink-soft);cursor:pointer}.hub-view-keep input{margin:0}.hub-view-summary{margin:6px 0 0;font-size:11.5px}.hub-counts{margin:10px 0 0;font-size:12px;font-variant-numeric:tabular-nums}.hub-counts:empty,footer>p:empty{display:none}.hub-scope{margin:0;font-size:inherit;color:inherit}.hub-scope>summary,.hub-view-filter>summary{color:var(--hub-ink);font-size:12.5px}.hub-scope[open]>summary{margin-bottom:6px}.hub-view-filter{margin:8px 0 0}
     .hub-selection-bar{align-items:center;gap:4px;margin:10px 0 0;padding:4px;border:1px solid var(--hub-line);border-radius:10px;background:var(--hub-canvas)}.hub-selection-bar>button{min-height:30px;padding:4px 10px;font-size:12px;border-color:transparent;background:transparent}.hub-selection-bar>button:first-child{margin-right:auto;background:var(--hub-surface);border-color:var(--hub-line-strong)}.hub-selection-bar>button:disabled{background:transparent;border-color:transparent}.hub-selection-bar>button:first-child:disabled{border-color:var(--hub-line)}
     .offers{margin:6px 0 0}.offer{display:block;padding:11px 0;border-bottom:1px solid var(--hub-line);overflow-wrap:anywhere}.offer:last-child{border-bottom:0}.offer-row{display:flex;align-items:flex-start;gap:10px}label.offer{cursor:pointer}.offer-body{min-width:0;flex:1}
     .offer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.offer-merchant{font-weight:600}.offer-value{margin-top:1px;color:var(--hub-ink-soft)}.offer-worth{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:6px;background:var(--hub-tint);color:var(--hub-accent-strong);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}.offer-worth.unlisted{background:var(--hub-canvas);color:var(--hub-muted);font-weight:500}.offer small{display:block;margin-top:3px;color:var(--hub-muted);font-size:11.5px}
     .offer-status,.badge{display:inline-flex;align-items:center;gap:5px;flex:none;padding:1px 8px;border:1px solid var(--hub-line);border-radius:99px;background:var(--hub-surface);color:var(--hub-ink-soft);font-size:11px;font-weight:550;line-height:1.6;white-space:nowrap}
     .offer-status.available::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--hub-accent)}.offer-status.added,.badge.enrolled{background:var(--hub-tint);border-color:var(--hub-accent-line);color:var(--hub-accent-strong)}.offer-status.review,.badge.unconfirmed,.badge.failed{background:var(--hub-warn-bg);border-color:var(--hub-warn-line);color:var(--hub-warn-ink)}.offer-status.skipped{border-color:transparent;background:var(--hub-canvas);color:var(--hub-muted)}
-    .offer-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600}.offer-title button{flex:none;min-height:28px;padding:3px 10px;font-size:12px}.offer>p{margin:3px 0 0;font-size:12px}.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.badge{white-space:normal}
+    .offer-facts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:4px;color:var(--hub-muted);font-size:12px}.offer-facts .offer-worth{margin:0}.offer details{margin-top:4px}.offer-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-weight:600}.offer-title button{flex:none;min-height:28px;padding:3px 10px;font-size:12px}.offer>p{margin:3px 0 0;font-size:12px}.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.badge{white-space:normal}
     .card-counts,.offer-counts{color:var(--hub-ink-soft);font-size:12px}.offer-target{color:var(--hub-ink);font-size:12px}.hub-empty-note{margin:12px 0 4px;padding:14px 12px;border:1px dashed var(--hub-line-strong);border-radius:10px;text-align:center}.hub-list-limit{margin:10px 0 0;text-align:center}
-    footer,.status{padding:12px 16px 14px;background:var(--hub-canvas);overflow-wrap:anywhere}footer>p:first-child{margin-top:0}.logs{max-height:120px;overflow:auto}
+    footer,.status{padding:12px 16px 14px;background:var(--hub-canvas);overflow-wrap:anywhere}footer>p:first-child{margin-top:0}.hub-keep-alive{margin-bottom:10px}.hub-keep-alive p{margin:6px 0 0}.logs{max-height:120px;overflow:auto}
     details{margin-top:6px;font-size:12px;color:var(--hub-muted)}summary{cursor:pointer;width:fit-content;padding:2px 0;border-radius:4px;color:var(--hub-ink-soft);font-weight:550}summary:hover{color:var(--hub-ink)}details button{min-height:30px;padding:4px 10px;font-size:12px}
     @media(max-width:500px){:host{right:12px;bottom:12px}header{padding:10px 8px 10px 12px}section,main,footer,.status,.hub-toolbar{padding-left:14px;padding-right:14px}.hub-command{margin:0 -14px;padding-left:14px;padding-right:14px}}
     @media(prefers-reduced-motion:reduce){button{transition:none}.hub-progress>span{transition:none}.hub-progress.indeterminate>span{animation:none;left:0;width:100%;opacity:.45}}
@@ -298,15 +298,34 @@
         meter.style.setProperty('--hub-progress', `${(done / total) * 100}%`);
     }
 
+    // Source: shared/ui/scope-summary.js
+    // The card picker folds to one line ("3 of 5 cards selected") once cards are
+    // chosen, so a returning user lands on the actions and the offers. It decides
+    // only on the first draw; after that it stays the way the user left it, except
+    // that it always opens when no card is selected.
+    function hubScopePickerMarkup(contentMarkup) {
+        return `<details id="hub-scope" class="hub-scope" open><summary id="hub-scope-summary">Choose cards</summary>${contentMarkup}</details>`;
+    }
+    function hubRenderScopeSummary(root, { selected, total, note = '' }) {
+        const picker = root?.getElementById('hub-scope');
+        if (!picker) return;
+        root.getElementById('hub-scope-summary').textContent = total
+            ? [`${selected} of ${total} cards selected`, note].filter(Boolean).join(' · ') : 'No cards loaded yet';
+        if (!selected) picker.open = true;
+        else if (!picker.dataset.drawn) picker.open = false;
+        picker.dataset.drawn = 'true';
+    }
+
     // Source: shared/ui/workflow-layout.js
     function hubWorkflowMarkup(scopeMarkup, { bank, template, extraReviewMarkup = '', readOnly = false, offerView = false,
         scanLabel = 'Scan offers', scanDescription = 'Scan to refresh saved offers. Nothing runs until you click.' } = {}) {
         const view = template.view;
+        const scopeContent = `<p class="muted hub-scope-hint">${view.scopeHint}</p>${scopeMarkup}`;
         return `<div class="panel" data-workflow="${template.type}">
           <header><h2></h2><button id="collapse" aria-label="Minimize ${bank} panel" aria-expanded="true">−</button></header>
           <div id="body">
             <section class="hub-step" data-step="scope"><h3>${view.scopeTitle}</h3>
-              <p class="muted hub-scope-hint">${view.scopeHint}</p>${scopeMarkup}</section>
+              ${view.foldsScope ? hubScopePickerMarkup(scopeContent) : scopeContent}</section>
             <section class="hub-step" data-step="review"><h3>${view.offersTitle}</h3>
               <div class="hub-command">
                 <div class="actions hub-primary-actions"><button id="scan" aria-label="${scanLabel}" title="${scanDescription}">${scanLabel}</button>
@@ -378,8 +397,8 @@
 
     // Add has nothing to do only because the small-offer minimum hides every offer.
     function hubSkippedOffersReason(skipped) {
-        return skipped === 1 ? 'Your minimum value hides the 1 offer you could add. Lower it below to add it.'
-            : `Your minimum value hides all ${skipped} offers you could add. Lower it below to add them.`;
+        return skipped === 1 ? 'Your minimum value hides the 1 offer you could add. Lower it under Filter & sort to add it.'
+            : `Your minimum value hides all ${skipped} offers you could add. Lower it under Filter & sort to add them.`;
     }
     function hubRenderSearchControls(root, readOnly = false) {
         const search = root.getElementById('search') || root.getElementById('input-search');
@@ -388,9 +407,54 @@
         root.querySelector('.hub-search-rule').hidden = !hasQuery || readOnly;
     }
 
+    // Source: shared/ui/session-keep-alive-control.js
+    // One toggle in the panel footer. The bank owns the keep-alive controller and
+    // decides when starting is blocked; this file only draws the current status.
+    function hubMountSessionKeepAliveControl(root, { onToggle }) {
+        const footer = root.querySelector('footer');
+        if (!footer || root.getElementById('hub-keep-alive')) return;
+        const wrapper = root.ownerDocument.createElement('div');
+        wrapper.className = 'hub-keep-alive';
+        const toggle = root.ownerDocument.createElement('button');
+        toggle.id = 'hub-keep-alive';
+        toggle.type = 'button';
+        toggle.onclick = onToggle;
+        const note = root.ownerDocument.createElement('p');
+        note.id = 'hub-keep-alive-status';
+        note.className = 'muted hub-fine-print';
+        note.setAttribute('role', 'note');
+        wrapper.append(toggle, note);
+        footer.prepend(wrapper);
+    }
+
+    function hubKeepAliveTime(milliseconds) {
+        return new Date(milliseconds).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function renderHubSessionKeepAliveControl(root, keepAliveStatus, { startBlockedReason = '' } = {}) {
+        const toggle = root?.getElementById('hub-keep-alive');
+        if (!toggle) return;
+        const note = root.getElementById('hub-keep-alive-status');
+        const minutes = Math.round(keepAliveStatus.intervalMilliseconds / 60000);
+        const hours = Math.round(keepAliveStatus.durationMilliseconds / 3600000);
+        if (keepAliveStatus.active) {
+            hubSetActionLabel(toggle, 'Stop keeping me signed in');
+            toggle.setAttribute('aria-pressed', 'true');
+            toggle.disabled = false;
+            const lastCheck = keepAliveStatus.lastCheckedAt ? `Last check ${hubKeepAliveTime(keepAliveStatus.lastCheckedAt)}.` : 'Checking now.';
+            note.textContent = `Signed-in check every ${minutes} min until ${hubKeepAliveTime(keepAliveStatus.endsAt)}. ${lastCheck} Keep this tab open.`;
+            return;
+        }
+        hubSetActionLabel(toggle, `Keep me signed in for ${hours} hour${hours === 1 ? '' : 's'}`);
+        toggle.setAttribute('aria-pressed', 'false');
+        toggle.disabled = Boolean(startBlockedReason);
+        note.textContent = startBlockedReason || keepAliveStatus.message;
+    }
+
     // Source: shared/ui/offer-view-controls.js
     // List options under the offer search: To add / Added / All, the small-offer
-    // minimums, sort, and whether offers with no listed value stay.
+    // minimums, sort, and whether offers with no listed value stay. The minimums and
+    // sort fold into one line that names whatever differs from the defaults.
     const HUB_MIN_TOTAL_CHOICES = [5, 10, 20, 50, 100];
     const HUB_MIN_RATE_CHOICES = [3, 5, 10, 15, 20];
     const HUB_OFFER_VIEW_TAB_NAMES = { available: 'Show offers to add', added: 'Show added offers', all: 'Show all offers' };
@@ -399,14 +463,19 @@
             + `<span>${label}</span><span class="hub-view-count" data-count="${value}">0</span></label>`;
         return `<div class="hub-view">
             <div class="hub-view-tabs" role="radiogroup" aria-label="Show offers">${tab('available', 'To add')}${tab('added', 'Added')}${tab('all', 'All')}</div>
+            <details class="hub-view-filter"><summary id="hub-view-filter-summary">Filter &amp; sort</summary>
             <div class="hub-view-options">
               <select id="hub-min-total" aria-label="Minimum total cash back"></select>
               <select id="hub-min-rate" aria-label="Minimum percent back"></select>
               <select id="hub-sort" aria-label="Sort offers"><option value="value">Best value first</option><option value="rate">Highest rate first</option><option value="bank">Bank order</option></select>
             </div>
-            <label class="hub-view-keep" hidden><input id="hub-keep-unlisted" type="checkbox" aria-label="Keep offers with no listed value">Keep offers with no listed value</label>
+            <label class="hub-view-keep" hidden><input id="hub-keep-unlisted" type="checkbox" aria-label="Keep offers with no listed value">Keep offers with no listed value</label></details>
             <p id="hub-view-summary" class="muted hub-view-summary" aria-live="polite" hidden></p>
           </div>`;
+    }
+    function hubOfferFilterSummary(view, sortLabel) {
+        return ['Filter & sort', view.minTotal ? `Total ${hubFormatRewardDollars(view.minTotal)}+` : '',
+            view.minRate ? `Rate ${hubFormatRewardPercent(view.minRate)}+` : '', view.sort === 'value' ? '' : sortLabel].filter(Boolean).join(' · ');
     }
     function hubFillMinimumSelect(select, choices, current, format, anyLabel) {
         const values = [...new Set([0, ...choices, current])].sort((left, right) => left - right);
@@ -434,6 +503,7 @@
             keep.checked = view.keepUnlisted;
             keep.closest('label').hidden = !hubOfferViewHasMinimum(view);
             for (const tab of tabs) tab.checked = tab.value === view.show;
+            root.getElementById('hub-view-filter-summary').textContent = hubOfferFilterSummary(view, sort.selectedOptions[0]?.textContent || '');
         };
         showView(state.offerView);
         const update = () => {
@@ -571,6 +641,77 @@
             }
         }
         return { waitForRequestSlot, withRequestSlot };
+    }
+
+    // Source: shared/runtime/session-keep-alive.js
+    // Keeps a bank sign-in in use for a bounded time after one explicit click.
+    // Nothing starts on page load and nothing survives a reload. Each check is one
+    // read request the bank adapter sends through its own tab lock and serial slot.
+    // Any failure ends the session keep-alive; it never retries on its own.
+    const HUB_KEEP_ALIVE_DURATION_MILLISECONDS = 60 * 60 * 1000;
+    const HUB_KEEP_ALIVE_INTERVAL_MILLISECONDS = 4 * 60 * 1000;
+
+    // runCheck resolves 'checked' after one successful read, or 'skipped' when a task
+    // here or in another tab is already using the session, or a cooldown forbids requests.
+    function createHubSessionKeepAlive({ runCheck, onChange = () => {},
+        durationMilliseconds = HUB_KEEP_ALIVE_DURATION_MILLISECONDS,
+        intervalMilliseconds = HUB_KEEP_ALIVE_INTERVAL_MILLISECONDS }) {
+        const status = { active: false, endsAt: 0, lastCheckedAt: 0, message: '' };
+        let timer = null;
+        let generation = 0;
+
+        function snapshot() {
+            return { ...status, intervalMilliseconds, durationMilliseconds };
+        }
+        function finish(message) {
+            generation += 1;
+            if (timer !== null) clearTimeout(timer);
+            timer = null;
+            status.active = false;
+            status.endsAt = 0;
+            status.message = message;
+            onChange(snapshot());
+        }
+        function scheduleNextCheck() {
+            const remaining = status.endsAt - Date.now();
+            if (remaining <= 0) return finish('Stopped keeping you signed in: the hour is up.');
+            const scheduledGeneration = generation;
+            timer = setTimeout(() => {
+                timer = null;
+                if (scheduledGeneration === generation) void runOneCheck();
+            }, Math.min(intervalMilliseconds, remaining));
+        }
+        async function runOneCheck() {
+            if (!status.active) return;
+            if (Date.now() >= status.endsAt) return finish('Stopped keeping you signed in: the hour is up.');
+            const checkGeneration = generation;
+            let result;
+            try {
+                result = await runCheck();
+            } catch (error) {
+                if (checkGeneration === generation) finish(`Stopped keeping you signed in. ${error?.message || 'The check failed.'}`);
+                return;
+            }
+            if (checkGeneration !== generation) return;
+            if (result === 'checked') status.lastCheckedAt = Date.now();
+            onChange(snapshot());
+            scheduleNextCheck();
+        }
+        function start() {
+            if (status.active) return;
+            generation += 1;
+            status.active = true;
+            status.endsAt = Date.now() + durationMilliseconds;
+            status.lastCheckedAt = 0;
+            status.message = '';
+            onChange(snapshot());
+            // The first check runs now, so a session that already ended shows up at once.
+            void runOneCheck();
+        }
+        function stop() {
+            if (status.active) finish('Stopped keeping you signed in.');
+        }
+        return { start, stop, getStatus: snapshot };
     }
 
     // Source: shared/offers/reward-value.js
@@ -1010,7 +1151,7 @@
 
     // Source: shared/ui/pacing-details.js
     function hubPacingDetailsMarkup() {
-        return '<details class="muted"><summary aria-label="Automatic request speed details">Automatic request speed</summary><p id="hub-pacing-details"></p><button id="hub-save-debug" aria-label="Save debug log">Save debug log</button><p id="hub-debug-status" role="note">Recent timing and result codes only. No account details or credentials.</p></details>';
+        return '<details id="hub-speed-and-logs" class="muted"><summary aria-label="Request speed and logs">Speed &amp; logs</summary><p id="hub-pacing-details"></p><button id="hub-save-debug" aria-label="Save debug log">Save debug log</button><p id="hub-debug-status" role="note">Recent timing and result codes only. No account details or credentials.</p></details>';
     }
     function renderHubPacingDetails(root, state) {
         const detail = root?.getElementById('hub-pacing-details');
@@ -1233,7 +1374,7 @@
 
     // Source: shared/workflows/amex-combination/view.js
     function hubAmexCombinationView() {
-        return Object.freeze({ scopeTitle: 'Cards & priority', offersTitle: 'Offers & target cards',
+        return Object.freeze({ foldsScope: true, scopeTitle: 'Cards & priority', offersTitle: 'Offers & target cards',
             scopeHint: 'Choose and order your cards. Each shared offer goes to the first eligible card.',
             emptyScope: 'Choose at least one card above and set its priority.',
             searchRule: 'Add all follows your card priority for every planned offer, including results hidden by search.' });
@@ -1786,7 +1927,7 @@
 
     // Source: shared/workflows/per-card/view.js
     function hubPerCardView() {
-        return Object.freeze({ scopeTitle: 'Your cards', offersTitle: 'Offers by card',
+        return Object.freeze({ foldsScope: true, scopeTitle: 'Your cards', offersTitle: 'Offers by card',
             scopeHint: 'Choose the cards you want to use. Each card has its own offers.',
             emptyScope: 'Choose at least one card above.',
             searchRule: 'Add all includes every available offer on your selected cards, including results hidden by search.' });
@@ -1837,6 +1978,26 @@ const HUB_BANKS = [{ ...{"id":"amex-offer-lite","issuer":"amex","label":"Amex","
         return {};
     }
 return readIssuerSavedResults;
+})(), readSavedCredits: (function () {
+    // Source: amex/snapshots/saved-credits.js
+    // Read-only view for the credit tracker, which runs on every bank's page. Card
+    // tokens stay behind: the result holds display text, amounts and dates only.
+    function readIssuerSavedCredits(bank, readValue) {
+        const snapshot = readValue('card_offer_hub_amex_saved_credits_v1', null);
+        if (snapshot === null) return null;
+        if (snapshot.schemaVersion !== 1 || !Array.isArray(snapshot.cards)) throw new Error('Unsupported saved credits');
+        return snapshot.cards.map(card => {
+            if (!card || typeof card.cardName !== 'string' || !(card.checkedAt > 0) || !Array.isArray(card.credits)) throw new Error('Invalid saved credit card');
+            return { card: card.cardName, checkedAt: card.checkedAt, unrecognized: card.unrecognized || 0,
+                credits: card.credits.map(credit => {
+                    const { id, name, total, remaining, symbol, start, end } = credit || {};
+                    const validText = [id, name, symbol, start, end].every(value => typeof value === 'string' && value);
+                    if (!validText || !(total > 0) || !(remaining >= 0)) throw new Error('Invalid saved credit');
+                    return { id, name, total, remaining, symbol, start, end };
+                }) };
+        });
+    }
+return readIssuerSavedCredits;
 })() },
 { ...{"id":"bofa-offer-lite","issuer":"bank-of-america","label":"BankAmeriDeals","url":"https://deals.merchant-rewards.com/"}, readSavedResults: (function () {
     // Source: bank-of-america/snapshots/saved-results.js
@@ -1911,7 +2072,7 @@ return readIssuerSavedResults;
     }
 return readIssuerSavedResults;
 })() }];
-const HUB_RELEASE_VERSION = "1.11.1";
+const HUB_RELEASE_VERSION = "1.12.0";
 // Read the existing snapshots directly; search never copies them into another store.
 function hubReadSavedResults() {
     const records = [], coverage = [];
@@ -2028,6 +2189,17 @@ function hubRenderSearchResults(root, saved, preferences, limit) {
         ? 'Some saved results could not be read and are excluded. Original data has been preserved; see bank coverage below.' : '';
 }
 
+// A Blob link the user clicked for; nothing leaves the browser.
+function hubDownloadTextFile(fileName, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type }));
+    const link = hubNode('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.append(link);
+    try { link.click(); }
+    finally { link.remove(); URL.revokeObjectURL(url); }
+}
+
 // A local file for people and AI agents. It holds exactly what cross-bank
 // search shows (display fields plus saved full text); no account identifiers,
 // request data or credentials exist in these records.
@@ -2056,17 +2228,10 @@ function hubBuildOfferExport(saved, exportedAt) {
 function hubOfferExportFileName(exportedAt) {
     return `${HUB_OFFER_EXPORT_FORMAT}-${new Date(exportedAt).toISOString().replace(/[:.]/g, '-')}.json`;
 }
-// Same download path as the pacing debug log: a Blob link the user clicked for.
 function hubDownloadOfferExport(saved, exportedAt = Date.now()) {
-    const file = new Blob([JSON.stringify(hubBuildOfferExport(saved, exportedAt), null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(file);
-    const link = hubNode('a');
-    link.href = url;
-    link.download = hubOfferExportFileName(exportedAt);
-    document.body.append(link);
-    try { link.click(); }
-    finally { link.remove(); URL.revokeObjectURL(url); }
-    return link.download;
+    const fileName = hubOfferExportFileName(exportedAt);
+    hubDownloadTextFile(fileName, JSON.stringify(hubBuildOfferExport(saved, exportedAt), null, 2), 'application/json');
+    return fileName;
 }
 
 function openHubSearch(launcher) {
@@ -2145,14 +2310,524 @@ function openHubSearch(launcher) {
     query.focus();
 }
 
-function installHubSearchLauncher(configuration) {
+// Credit dates are plain calendar days ("2026-12-31"), never times, so a time
+// zone or daylight saving change cannot move a deadline.
+const HUB_CREDIT_MONTHS = Object.freeze({ month: 1, quarter: 3, half: 6, year: 12 });
+const HUB_CREDIT_RESETS = Object.freeze({ month: 'Every month', quarter: 'Every quarter', half: 'Every half-year', year: 'Every calendar year', 'card-year': 'Every card year' });
+function hubToday(now = new Date()) {
+    return hubDateText(now.getFullYear(), now.getMonth() + 1, now.getDate());
+}
+function hubDateText(year, month, day) {
+    return new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
+}
+function hubIsDate(value) {
+    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
+        && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+}
+function hubDaysBetween(from, to) {
+    return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
+}
+function hubAddDays(date, days) {
+    return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
+}
+function hubAnniversary(year, renewsOn) {
+    const [month, day] = renewsOn.split('-').map(Number);
+    // February 29 renews on February 28 in a common year.
+    return hubDateText(year, month, Math.min(day, new Date(Date.UTC(year, month, 0)).getUTCDate()));
+}
+// The period that contains today. "renewsOn" (MM-DD) is only used by card years.
+function hubCreditPeriod(resets, renewsOn, today) {
+    const [year, month] = today.split('-').map(Number);
+    if (resets === 'card-year') {
+        const startYear = hubAnniversary(year, renewsOn) <= today ? year : year - 1;
+        return { start: hubAnniversary(startYear, renewsOn), end: hubAddDays(hubAnniversary(startYear + 1, renewsOn), -1) };
+    }
+    const length = HUB_CREDIT_MONTHS[resets];
+    const firstMonth = Math.floor((month - 1) / length) * length + 1;
+    return { start: hubDateText(year, firstMonth, 1), end: hubDateText(year, firstMonth + length, 0) };
+}
+// Remind for the last third of a period, at most 30 days: about 10 days for a
+// monthly credit, 30 for quarterly and longer ones.
+function hubReminderDays(start, end) {
+    return Math.min(30, Math.ceil((hubDaysBetween(start, end) + 1) / 3));
+}
+function hubShortDate(date, today) {
+    const sameYear = date.slice(0, 4) === today.slice(0, 4);
+    return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC', ...(sameYear ? {} : { year: 'numeric' }) });
+}
+function hubDaysLeftText(days) {
+    return days === 0 ? 'last day' : `${days} ${days === 1 ? 'day' : 'days'} left`;
+}
+
+// Credits you type in, for banks whose credits cannot be read. Only the rule is
+// saved; the current period is worked out from today's date.
+const HUB_MANUAL_CREDITS_KEY = 'hub:manual-credits';
+function hubIsManualCredit(credit) {
+    return Boolean(credit) && [credit.id, credit.card, credit.name].every(value => typeof value === 'string' && value.trim())
+        && Number.isFinite(credit.amount) && credit.amount > 0 && Object.hasOwn(HUB_CREDIT_RESETS, credit.resets)
+        && (credit.resets !== 'card-year' || hubIsDate(`2024-${credit.renewsOn}`));
+}
+function hubLoadManualCredits() {
+    try {
+        const saved = GM_getValue(HUB_MANUAL_CREDITS_KEY, null);
+        if (saved === null) return { credits: [], error: '' };
+        if (saved.schemaVersion !== 1 || !Array.isArray(saved.credits) || !saved.credits.every(hubIsManualCredit)) throw new Error('Invalid manual credits');
+        return { credits: saved.credits, error: '' };
+    } catch {
+        return { credits: [], error: 'The credits you added could not be read. The saved data is unchanged, and adding or editing is off.' };
+    }
+}
+// Always starts from what is stored now, so another open tab is not overwritten.
+function hubUpdateManualCredits(update) {
+    const { credits, error } = hubLoadManualCredits();
+    if (error) return error;
+    try {
+        GM_setValue(HUB_MANUAL_CREDITS_KEY, { schemaVersion: 1, credits: update(credits) });
+        return '';
+    } catch {
+        return 'The credit could not be saved. Check Tampermonkey storage.';
+    }
+}
+function hubSaveManualCredit(credit) {
+    return hubUpdateManualCredits(credits => credits.some(saved => saved.id === credit.id)
+        ? credits.map(saved => saved.id === credit.id ? credit : saved) : [...credits, credit]);
+}
+function hubDeleteManualCredit(id) {
+    return hubUpdateManualCredits(credits => credits.filter(credit => credit.id !== id));
+}
+
+// What you told the tracker: how much of a credit you used this period, and the
+// day you hid the reminder. A mark belongs to one period end, so the next period
+// starts unused again without any clean-up.
+const HUB_CREDIT_REMINDERS_KEY = 'hub:credit-reminders';
+function hubLoadReminderState() {
+    const empty = { used: {}, hiddenOn: '' };
+    try {
+        const saved = GM_getValue(HUB_CREDIT_REMINDERS_KEY, null);
+        if (saved === null) return { ...empty, error: '' };
+        if (saved.schemaVersion !== 1 || !saved.used || typeof saved.used !== 'object' || typeof saved.hiddenOn !== 'string'
+            || Object.values(saved.used).some(mark => !hubIsDate(mark?.end) || !(mark.amount >= 0))) throw new Error('Invalid reminder state');
+        return { used: saved.used, hiddenOn: saved.hiddenOn, error: '' };
+    } catch {
+        return { ...empty, error: 'Your used marks could not be read. The saved data is unchanged, so credits may show as unused.' };
+    }
+}
+function hubUpdateReminderState(today, update) {
+    const { used, hiddenOn, error } = hubLoadReminderState();
+    if (error) return error;
+    const next = update({ used: { ...used }, hiddenOn });
+    try {
+        GM_setValue(HUB_CREDIT_REMINDERS_KEY, { schemaVersion: 1, hiddenOn: next.hiddenOn,
+            used: Object.fromEntries(Object.entries(next.used).filter(([, mark]) => mark.end >= today)) });
+        return '';
+    } catch {
+        return 'The change could not be saved. Check Tampermonkey storage.';
+    }
+}
+function hubMarkCreditUsed(credit, amount, today) {
+    return hubUpdateReminderState(today, state => {
+        if (amount > 0) state.used[credit.key] = { end: credit.end, amount };
+        else delete state.used[credit.key];
+        return state;
+    });
+}
+function hubHideCreditReminder(today) {
+    return hubUpdateReminderState(today, state => ({ ...state, hiddenOn: today }));
+}
+
+// One list from two sources: credits read at a bank and credits you typed in.
+// Everything comes from saved data; nothing here sends a request.
+function hubCreditStatus(credit, today) {
+    if (credit.end < today) return 'ended';
+    if (credit.remaining <= 0) return 'used';
+    return hubDaysBetween(today, credit.end) <= hubReminderDays(credit.start, credit.end) ? 'soon' : 'later';
+}
+function hubReadBankCredits(bank, usedMarks) {
+    const cards = bank.readSavedCredits(bank, (key, fallback) => GM_getValue(`issuer:${bank.id}:${key}`, fallback)) || [];
+    return cards.flatMap(card => card.credits.map(credit => {
+        const key = `${bank.id}:${card.card}:${credit.id}`;
+        // The bank can post a credit days after the purchase, so your mark wins.
+        const markedUsed = usedMarks[key]?.end === credit.end;
+        return { key, bank, card: card.card, checkedAt: card.checkedAt, name: credit.name, symbol: credit.symbol, total: credit.total,
+            remaining: markedUsed ? 0 : credit.remaining, start: credit.start, end: credit.end, markedUsed };
+    }));
+}
+function hubReadManualCredit(manual, usedMarks, today) {
+    const key = `manual:${manual.id}`, period = hubCreditPeriod(manual.resets, manual.renewsOn, today);
+    const used = usedMarks[key]?.end === period.end ? usedMarks[key].amount : 0;
+    return { key, manual, card: manual.card, name: manual.name, symbol: '$', total: manual.amount, usedAmount: used,
+        remaining: Math.max(0, manual.amount - used), ...period, markedUsed: used > 0 };
+}
+function hubReadCredits(today = hubToday()) {
+    const manual = hubLoadManualCredits(), reminders = hubLoadReminderState();
+    const errors = [manual.error, reminders.error].filter(Boolean);
+    const credits = manual.credits.map(credit => hubReadManualCredit(credit, reminders.used, today));
+    for (const bank of HUB_BANKS.filter(bank => bank.readSavedCredits)) {
+        try { credits.push(...hubReadBankCredits(bank, reminders.used)); }
+        catch { errors.push(`Saved ${bank.label} credits could not be read. The saved data is unchanged; check them again.`); }
+    }
+    return {
+        errors, hiddenToday: reminders.hiddenOn === today,
+        credits: credits.map(credit => ({ ...credit, status: hubCreditStatus(credit, today), daysLeft: hubDaysBetween(today, credit.end) }))
+            .sort((left, right) => left.end.localeCompare(right.end) || left.card.localeCompare(right.card) || left.name.localeCompare(right.name))
+    };
+}
+function hubMoney(amount, symbol = '$') {
+    return symbol + amount.toLocaleString('en-US', Number.isInteger(Math.round(amount * 100) / 100) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+// "$115", or "$100 + €20" when credits use different currencies.
+function hubUnusedTotal(credits) {
+    const totals = new Map();
+    for (const credit of credits) totals.set(credit.symbol, (totals.get(credit.symbol) || 0) + credit.remaining);
+    return [...totals].map(([symbol, amount]) => hubMoney(amount, symbol)).join(' + ');
+}
+
+// A calendar file for reminders outside bank pages. Credits that end together
+// share one all-day event a week before the deadline. Regular periods repeat, so
+// one import keeps reminding you; the text therefore never states what is left.
+const HUB_CALENDAR_LEAD_DAYS = 7;
+const HUB_CALENDAR_FILE_NAME = 'card-credit-reminders.ics';
+function hubCreditRepeatRule(start, end) {
+    const next = hubAddDays(end, 1);
+    const months = (Number(next.slice(0, 4)) - Number(start.slice(0, 4))) * 12 + Number(next.slice(5, 7)) - Number(start.slice(5, 7));
+    if (next.slice(8) !== start.slice(8)) return '';
+    if (months === 12) return 'FREQ=YEARLY';
+    // Count from the end of the month: "-8" is a week before the last day.
+    return start.endsWith('-01') && [1, 3, 6].includes(months) ? `FREQ=MONTHLY;INTERVAL=${months};BYMONTHDAY=-${HUB_CALENDAR_LEAD_DAYS + 1}` : '';
+}
+function hubCreditCalendarEvents(credits, today) {
+    const groups = new Map();
+    for (const credit of credits.filter(credit => credit.status !== 'ended')) {
+        const repeat = hubCreditRepeatRule(credit.start, credit.end);
+        if (!repeat && credit.status === 'used') continue;
+        const key = `${credit.end}|${repeat}`;
+        if (!groups.has(key)) groups.set(key, { end: credit.end, repeat, credits: [] });
+        groups.get(key).credits.push(credit);
+    }
+    return [...groups.values()].map(group => {
+        const reminder = hubAddDays(group.end, -HUB_CALENDAR_LEAD_DAYS);
+        return { ...group, date: !group.repeat && reminder < today ? today : reminder };
+    });
+}
+function hubCalendarText(value) {
+    return value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+}
+// RFC 5545 limits a line to 75 bytes; continuation lines start with a space.
+function hubFoldCalendarLine(line) {
+    const lines = [''];
+    let bytes = 0;
+    for (const character of line) {
+        const size = new TextEncoder().encode(character).length;
+        if (bytes + size > 74) { lines.push(' '); bytes = 1; }
+        lines[lines.length - 1] += character;
+        bytes += size;
+    }
+    return lines.join('\r\n');
+}
+// A repeating event is identified by its rhythm, not by the current period, so
+// importing again next month updates it instead of adding a second one.
+function hubCreditEventId({ end, repeat }) {
+    if (!repeat) return `card-offer-hub-credits-${end}`;
+    if (repeat === 'FREQ=YEARLY') return `card-offer-hub-credits-yearly-${end.slice(5)}`;
+    const interval = Number(/INTERVAL=(\d+)/.exec(repeat)[1]);
+    return `card-offer-hub-credits-every-${interval}-months-${Number(end.slice(5, 7)) % interval}`;
+}
+function hubBuildCreditCalendar(credits, now = new Date()) {
+    const compactDate = date => date.replaceAll('-', '');
+    const stamp = now.toISOString().replace(/[-:]|\.\d+/g, '');
+    const events = hubCreditCalendarEvents(credits, hubToday(now)).flatMap(event => [
+        'BEGIN:VEVENT',
+        `UID:${hubCreditEventId(event)}`,
+        `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${compactDate(event.date)}`, `DTEND;VALUE=DATE:${compactDate(hubAddDays(event.date, 1))}`,
+        ...(event.repeat ? [`RRULE:${event.repeat}`] : []),
+        `SUMMARY:${hubCalendarText(event.repeat ? 'Card credits expire in 7 days' : `Card credits expire ${hubShortDate(event.end, event.date)}`)}`,
+        `DESCRIPTION:${hubCalendarText(event.credits.map(credit => `${hubMoney(credit.total, credit.symbol)} ${credit.name} (${credit.card})`).join('\n'))}`,
+        'TRANSP:TRANSPARENT', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Card credits expire soon', 'TRIGGER;RELATED=START:PT9H', 'END:VALARM',
+        'END:VEVENT'
+    ]);
+    if (!events.length) return '';
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Card Offer Hub//Card credits//EN', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR', '']
+        .map(hubFoldCalendarLine).join('\r\n');
+}
+
+const HUB_CREDIT_STYLES = HUB_SEARCH_STYLES + `
+.hub-credit-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.hub-credit-note{margin:0 0 12px;color:var(--hub-ink-soft);font-size:12.5px}.hub-credit-note:empty{display:none}
+.hub-credit-total{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:14px 0 4px}.hub-credit-total strong{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.hub-credit-total span{color:var(--hub-muted);font-size:12.5px}
+.hub-credit-group{margin:16px 0 0;padding:0;border:0}.hub-credit-group>h3,.hub-credit-group>details>summary{margin:0 0 6px}.hub-credit-list{margin:0;padding:0;list-style:none;border:1px solid var(--hub-line);border-radius:12px;overflow:hidden}
+.hub-credit{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--hub-line)}.hub-credit:last-child{border-bottom:0}.hub-credit-text{flex:1;min-width:0;overflow-wrap:anywhere}.hub-credit-text strong{display:block;font-weight:600}.hub-credit-text span{color:var(--hub-muted);font-size:12px}
+.hub-credit-amount{flex:none;text-align:right;font-variant-numeric:tabular-nums}.hub-credit-amount strong{display:block;font-size:14px}.hub-credit-amount span{color:var(--hub-muted);font-size:11.5px}.hub-credit.soon .hub-credit-due{color:var(--hub-warn-ink);font-weight:600}.hub-credit.used .hub-credit-amount strong,.hub-credit.ended .hub-credit-amount strong{color:var(--hub-muted)}
+.hub-credit-buttons{flex:none;display:flex;gap:6px}.hub-credit-buttons button{min-height:30px;padding:4px 10px;font-size:12px}
+.hub-credit-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:0 0 14px;padding:14px;border:1px solid var(--hub-line);border-radius:12px;background:var(--hub-canvas)}.hub-credit-form label{display:grid;gap:4px;font-size:12px;color:var(--hub-ink-soft)}.hub-credit-form input,.hub-credit-form select{width:100%;min-width:0;min-height:34px;padding:5px 10px;border:1px solid var(--hub-line-strong);border-radius:var(--hub-radius-sm);background:var(--hub-surface);color:var(--hub-ink)}.hub-credit-form-buttons{grid-column:1/-1;display:flex;gap:8px}.hub-credit-form-buttons .stop{margin-left:auto}
+@media(max-width:600px){.hub-credit-form{grid-template-columns:1fr}.hub-credit{flex-wrap:wrap;gap:6px 12px}.hub-credit-text{flex-basis:60%}.hub-credit-buttons{width:100%}}
+`;
+
+// The add/edit form for a credit you type in. It reports a finished credit; the
+// dialog saves it and draws the list again.
+function hubCreditFormMarkup() {
+    const resets = Object.entries(HUB_CREDIT_RESETS).map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+    return `<form id="hub-credit-form" class="hub-credit-form" aria-label="Add or edit a credit" hidden>
+        <label>Card<input id="hub-credit-card" aria-label="Card name" list="hub-credit-cards" autocomplete="off" maxlength="80" required></label><datalist id="hub-credit-cards"></datalist>
+        <label>Credit<input id="hub-credit-name" aria-label="Credit name" autocomplete="off" maxlength="80" placeholder="Travel, dining, streaming…" required></label>
+        <label>Amount each period ($)<input id="hub-credit-amount" aria-label="Amount each period in dollars" type="number" inputmode="decimal" min="0.01" step="0.01" required></label>
+        <label>Used so far this period ($)<input id="hub-credit-used" aria-label="Amount used this period in dollars" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label>
+        <label>Resets<select id="hub-credit-resets" aria-label="How often the credit resets">${resets}</select></label>
+        <label id="hub-credit-renewal-field">Card renewal date (any year)<input id="hub-credit-renewal" aria-label="Card renewal date" type="date"></label>
+        <div class="hub-credit-form-buttons"><button type="submit" class="primary" aria-label="Save credit">Save credit</button><button type="button" id="hub-credit-cancel" aria-label="Cancel editing">Cancel</button>
+        <button type="button" id="hub-credit-delete" class="stop" aria-label="Delete this credit">Delete</button></div></form>`;
+}
+function hubBindCreditForm(root, { save, remove, knownCards }) {
+    const at = suffix => root.getElementById(`hub-credit-${suffix}`);
+    const form = at('form');
+    let editing = null;
+    const showRenewal = () => {
+        const byCardYear = at('resets').value === 'card-year';
+        at('renewal-field').hidden = !byCardYear;
+        at('renewal').required = byCardYear;
+    };
+    const close = () => { form.hidden = true; editing = null; };
+    at('resets').onchange = showRenewal;
+    at('cancel').onclick = close;
+    at('delete').onclick = () => { const id = editing.manual.id; close(); remove(id); };
+    form.onsubmit = event => {
+        event.preventDefault();
+        const resets = at('resets').value;
+        const credit = { id: editing?.manual.id || crypto.randomUUID(), card: at('card').value.trim(), name: at('name').value.trim(),
+            amount: Number(at('amount').value), resets, renewsOn: resets === 'card-year' ? at('renewal').value.slice(5) : '' };
+        if (!hubIsManualCredit(credit)) return;
+        const used = Math.min(Number(at('used').value) || 0, credit.amount);
+        if (save(credit, used)) close();
+    };
+    return function open(credit = null) {
+        editing = credit;
+        const manual = credit?.manual;
+        at('cards').replaceChildren(...knownCards().map(card => { const option = hubNode('option'); option.value = card; return option; }));
+        at('card').value = manual?.card || '';
+        at('name').value = manual?.name || '';
+        at('amount').value = manual?.amount ?? '';
+        at('used').value = credit?.usedAmount || '';
+        at('resets').value = manual?.resets || 'month';
+        at('renewal').value = manual?.resets === 'card-year' ? hubAddDays(credit.end, 1) : '';
+        at('delete').hidden = !manual;
+        showRenewal();
+        form.hidden = false;
+        at('card').focus();
+    };
+}
+
+const HUB_CREDIT_GROUPS = Object.freeze([['soon', 'Use soon'], ['later', 'Later'], ['ended', 'New period · check again'], ['used', 'Used this period']]);
+function hubCreditRow(credit, today, { markUsed, undo, edit }) {
+    const row = hubNode('li', '', `hub-credit ${credit.status}`);
+    const text = hubNode('div', '', 'hub-credit-text');
+    const details = hubNode('span', `${credit.card} · `);
+    details.append(hubNode('span', credit.status === 'ended' ? `ended ${hubShortDate(credit.end, today)}`
+        : `ends ${hubShortDate(credit.end, today)}${credit.status === 'soon' ? ` · ${hubDaysLeftText(credit.daysLeft)}` : ''}`, 'hub-credit-due'));
+    if (credit.checkedAt) row.title = `${credit.bank.label} checked ${new Date(credit.checkedAt).toLocaleString()}`;
+    text.append(hubNode('strong', credit.name), details);
+    const amount = hubNode('div', '', 'hub-credit-amount');
+    amount.append(hubNode('strong', credit.status === 'ended' ? '—' : hubMoney(credit.remaining, credit.symbol)),
+        hubNode('span', credit.status === 'ended' ? `of ${hubMoney(credit.total, credit.symbol)}` : `left of ${hubMoney(credit.total, credit.symbol)}`));
+    const buttons = hubNode('div', '', 'hub-credit-buttons');
+    const addButton = (label, action) => {
+        const button = hubNode('button', label);
+        button.type = 'button';
+        button.setAttribute('aria-label', `${label}: ${credit.name}, ${credit.card}`);
+        button.onclick = action;
+        buttons.append(button);
+    };
+    if (credit.status === 'soon' || credit.status === 'later') addButton('Mark used', () => markUsed(credit));
+    if (credit.status === 'used' && credit.markedUsed) addButton('Undo', () => undo(credit));
+    if (credit.manual) addButton('Edit', () => edit(credit));
+    row.append(text, amount, buttons);
+    return row;
+}
+function hubRenderCredits(root, { credits, errors }, today, actions) {
+    const unused = credits.filter(credit => ['soon', 'later'].includes(credit.status)), soon = credits.filter(credit => credit.status === 'soon');
+    root.getElementById('hub-credit-errors').textContent = errors.join(' ');
+    const total = root.getElementById('hub-credit-total');
+    total.replaceChildren();
+    if (credits.length) total.append(hubNode('strong', hubUnusedTotal(unused) || '$0'), hubNode('span', soon.length ? `unused · ${hubUnusedTotal(soon)} to use soon` : 'unused · nothing ends soon'));
+    const list = root.getElementById('hub-credit-groups');
+    const usedWasOpen = list.querySelector('details')?.open;
+    list.replaceChildren();
+    for (const [status, title] of HUB_CREDIT_GROUPS) {
+        const matching = credits.filter(credit => credit.status === status);
+        if (!matching.length) continue;
+        const group = hubNode('section', '', 'hub-credit-group');
+        const rows = hubNode('ul', '', 'hub-credit-list');
+        rows.append(...matching.map(credit => hubCreditRow(credit, today, actions)));
+        if (status === 'used') {
+            const details = hubNode('details');
+            details.open = Boolean(usedWasOpen);
+            details.append(hubNode('summary', `${title} (${matching.length})`), rows);
+            group.append(details);
+        } else group.append(hubNode('h3', title), rows);
+        list.append(group);
+    }
+    if (!credits.length) list.append(hubNode('div', 'No credits yet. Check Amex, or add a credit from any card yourself.', 'hub-empty'));
+}
+
+// "Check Amex credits" works on the bank's own site, where its panel registered
+// the action. Everywhere else it is a link to that site.
+function hubMountCreditChecks(root, context, finished) {
+    const container = root.getElementById('hub-credit-checks'), status = root.getElementById('hub-credit-status');
+    for (const bank of HUB_BANKS.filter(bank => bank.readSavedCredits)) {
+        const action = bank.id === context.bankId ? context.actions?.checkCredits : null;
+        if (!action) {
+            const link = hubNode('a', `Open ${bank.label} to check credits`, 'hub-button');
+            link.href = bank.url;
+            link.setAttribute('aria-label', `Open ${bank.label} to check credits`);
+            container.append(link);
+            continue;
+        }
+        const check = hubNode('button', `Check ${bank.label} credits`, 'primary'), stop = hubNode('button', 'Stop', 'stop');
+        check.type = stop.type = 'button';
+        check.setAttribute('aria-label', `Check ${bank.label} credits`);
+        stop.setAttribute('aria-label', `Stop checking ${bank.label} credits`);
+        stop.hidden = true;
+        check.disabled = Boolean(action.blockedReason());
+        status.textContent = action.blockedReason();
+        stop.onclick = () => { stop.disabled = true; action.stop(); };
+        check.onclick = async () => {
+            check.disabled = true;
+            stop.hidden = stop.disabled = false;
+            await action.start(message => { status.textContent = message; });
+            stop.hidden = true;
+            check.disabled = Boolean(action.blockedReason());
+            finished();
+        };
+        container.append(check, stop);
+    }
+}
+
+function openHubCredits(launcher, context = {}) {
+    if (document.getElementById('card-offer-hub-credits')) return;
+    const host = hubNode('div');
+    host.id = 'card-offer-hub-credits';
+    const root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>${HUB_CREDIT_STYLES}</style>
+      <dialog aria-labelledby="hub-credits-title">
+        <header><div class="hub-heading"><div class="hub-eyebrow">Card Offer Hub · All Banks</div><h2 id="hub-credits-title">Card credits</h2></div>
+          <button class="hub-close" aria-label="Close card credits">×</button></header>
+        <div class="hub-search-content">
+          <p class="hub-search-intro">Statement credits you have not used yet. Every bank panel reminds you before they expire.</p>
+          <div class="hub-credit-actions"><span id="hub-credit-checks" class="hub-credit-actions" style="margin:0"></span>
+            <button type="button" id="hub-credit-add" aria-label="Add a credit">Add a credit</button>
+            <button type="button" id="hub-credit-calendar" aria-label="Download calendar reminders" title="Download repeating reminders, one week before each deadline, for your calendar app">Calendar reminders</button></div>
+          <p id="hub-credit-status" class="hub-credit-note" role="status" aria-live="polite"></p>
+          <p id="hub-credit-errors" class="hub-search-error" role="alert"></p>
+          ${hubCreditFormMarkup()}
+          <div id="hub-credit-total" class="hub-credit-total"></div><div id="hub-credit-groups"></div>
+        </div>
+      </dialog>`;
+    const status = root.getElementById('hub-credit-status');
+    let saved, openForm;
+    const actions = {
+        markUsed: credit => finish(hubMarkCreditUsed(credit, credit.total, hubToday())),
+        undo: credit => finish(hubMarkCreditUsed(credit, 0, hubToday())),
+        edit: credit => openForm(credit)
+    };
+    const render = () => {
+        const today = hubToday();
+        saved = hubReadCredits(today);
+        hubRenderCredits(root, saved, today, actions);
+        root.getElementById('hub-credit-calendar').disabled = !hubBuildCreditCalendar(saved.credits);
+        context.onChange?.();
+    };
+    const finish = error => { render(); status.textContent = error; return !error; };
+    openForm = hubBindCreditForm(root, {
+        save(credit, used) {
+            const error = hubSaveManualCredit(credit);
+            if (error) return finish(error);
+            const today = hubToday();
+            return finish(hubMarkCreditUsed({ key: `manual:${credit.id}`, end: hubCreditPeriod(credit.resets, credit.renewsOn, today).end }, used, today));
+        },
+        remove: id => finish(hubDeleteManualCredit(id)),
+        knownCards: () => [...new Set([...saved.credits.map(credit => credit.card), ...hubReadSavedResults().records.map(record => record.card)])].filter(Boolean).sort()
+    });
+    root.getElementById('hub-credit-add').onclick = () => openForm();
+    root.getElementById('hub-credit-calendar').onclick = () => {
+        try {
+            hubDownloadTextFile(HUB_CALENDAR_FILE_NAME, hubBuildCreditCalendar(saved.credits), 'text/calendar');
+            status.textContent = `Saved ${HUB_CALENDAR_FILE_NAME} to your downloads. Open it to add the reminders to your calendar.`;
+        } catch {
+            status.textContent = 'The calendar file could not be created. Your saved credits were not changed.';
+        }
+    };
+    hubMountCreditChecks(root, context, render);
+    const dialog = root.querySelector('dialog');
+    const close = () => { dialog.close(); host.remove(); if (launcher?.isConnected) launcher.focus(); };
+    root.querySelector('.hub-close').onclick = close;
+    dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+    dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { event.preventDefault(); close(); }
+    });
+    document.body.append(host);
+    render();
+    dialog.showModal();
+}
+
+// One line under the panel header, also while the panel is minimized, when an
+// unused credit is about to expire. It is drawn from saved data when the panel
+// mounts and after a change in the dialog: no timer and no request.
+const HUB_CREDIT_REMINDER_STYLES = `.hub-credit-reminder{flex:none;display:flex;align-items:center;max-width:438px;border-bottom:1px solid var(--hub-warn-line);background:var(--hub-warn-bg)}
+.hub-credit-reminder button{min-height:30px;border:0;background:transparent;color:var(--hub-warn-ink);font-size:12px}.hub-credit-reminder button:not(:disabled):hover{background:var(--hub-warn-line)}
+.hub-credit-reminder-open{flex:1;min-width:0;padding:5px 4px 5px 14px;overflow:hidden;text-align:left;text-overflow:ellipsis;white-space:nowrap}.hub-credit-reminder-hide{flex:none;width:32px;padding:0}`;
+function hubCreditReminderText(credits, today, bankId) {
+    const soon = credits.filter(credit => credit.status === 'soon');
+    if (soon.length) {
+        const first = soon.filter(credit => credit.end === soon[0].end), rest = soon.slice(first.length);
+        return `${hubUnusedTotal(first)} in credits ends ${hubShortDate(soon[0].end, today)} · ${hubDaysLeftText(soon[0].daysLeft)}${rest.length ? ` · ${hubUnusedTotal(rest)} more soon` : ''}`;
+    }
+    // Without a new check these credits would silently stop reminding you. Only
+    // the bank's own site can check them, so only its panel says so.
+    const ended = credits.filter(credit => credit.status === 'ended' && credit.bank?.id === bankId);
+    return ended.length ? `${ended.length} ${ended.length === 1 ? 'credit has' : 'credits have'} a new period · check again` : '';
+}
+function hubDrawCreditReminder(root, context) {
+    root.querySelector('.hub-credit-reminder')?.remove();
+    const today = hubToday(), { credits, hiddenToday } = hubReadCredits(today);
+    const text = hiddenToday ? '' : hubCreditReminderText(credits, today, context.bankId);
+    if (!text) return;
+    const strip = hubNode('div', '', 'hub-credit-reminder');
+    const open = hubNode('button', text, 'hub-credit-reminder-open'), hide = hubNode('button', '×', 'hub-credit-reminder-hide');
+    open.type = hide.type = 'button';
+    open.title = text;
+    open.setAttribute('aria-label', `Open card credits. ${text}`);
+    open.onclick = () => openHubCredits(open, context);
+    hide.setAttribute('aria-label', 'Hide the credit reminder until tomorrow');
+    hide.title = 'Hide until tomorrow';
+    hide.onclick = () => {
+        const error = hubHideCreditReminder(today);
+        if (error) open.textContent = open.title = error;
+        else strip.remove();
+    };
+    strip.append(hubNode('style', HUB_CREDIT_REMINDER_STYLES), open, hide);
+    root.querySelector('header').after(strip);
+}
+// Returns the "Card credits" button for the panel and draws the reminder.
+function hubMountCredits(root, configuration, actions = {}) {
+    const context = { bankId: configuration.id, actions };
+    context.onChange = () => hubDrawCreditReminder(root, context);
+    const launcher = hubNode('button', 'Card credits', 'hub-credits-launcher');
+    launcher.type = 'button';
+    launcher.setAttribute('aria-label', 'Card credits');
+    launcher.title = 'See the statement credits you have not used yet';
+    launcher.onclick = () => openHubCredits(launcher, context);
+    context.onChange();
+    return launcher;
+}
+
+function installHubSearchLauncher(configuration, issuerActions = {}) {
     let panelHost;
+    // The link is only useful away from the Offers page.
+    const updateOffersLink = root => { root.querySelector('.hub-offers-link').hidden = location.href.startsWith(configuration.offersUrl); };
     const mount = () => {
         const currentHost = document.getElementById(configuration.id) || document.getElementById(`${configuration.id}-ui`);
         if (currentHost) panelHost = currentHost;
         else if (panelHost && document.body) document.body.append(panelHost);
         const root = panelHost?.shadowRoot;
-        if (!root || root.querySelector('.hub-search-launcher')) return;
+        if (!root) return;
+        if (root.querySelector('.hub-search-launcher')) { updateOffersLink(root); return; }
         const header = root.querySelector('header');
         if (!header) return;
         const launcher = hubNode('button', 'Search all banks', 'hub-search-launcher');
@@ -2165,11 +2840,12 @@ function installHubSearchLauncher(configuration) {
         offers.setAttribute('aria-label', `Open ${configuration.label} offers`);
         const toolbar = hubNode('nav', '', 'hub-toolbar');
         toolbar.setAttribute('aria-label', 'Card Offer Hub shortcuts');
-        toolbar.append(launcher, offers);
+        toolbar.append(launcher, hubMountCredits(root, configuration, issuerActions), offers);
         // Inside the collapsible body, so a minimized panel shrinks to its header.
         const body = root.getElementById('body') || root.getElementById('content');
         if (body) body.prepend(toolbar);
         else header.after(toolbar);
+        updateOffersLink(root);
     };
     const ready = () => {
         mount();
@@ -2218,6 +2894,8 @@ function installHubBankEntry(configuration) {
     };
     panel.append(header, content);
     root.append(style, panel);
+    // After the header exists: a credit about to expire is announced right below it.
+    actions.append(hubMountCredits(root, configuration));
     decorateHubPanel(root, configuration.version);
     // Same key as the bank's own panel, so a moved panel stays put across its pages.
     hubEnablePanelDrag(root, { storage: hubIssuerStorage(configuration), storageKey: `${configuration.id}:panel-position` });
@@ -2248,8 +2926,10 @@ function dispatchIssuer(configuration, startIssuer) {
         if (window[guardKey]) return;
         window[guardKey] = true;
         const storage = hubIssuerStorage(configuration);
-        startIssuer(storage.get, storage.set);
-        installHubSearchLauncher(configuration);
+        // A bank offers its own clickable actions to hub-level dialogs by name.
+        const issuerActions = {};
+        startIssuer(storage.get, storage.set, (name, action) => { issuerActions[name] = action; });
+        installHubSearchLauncher(configuration, issuerActions);
     };
     // Chase must observe native requests before the page scripts run. The other
     // adapters need a parsed document for their panels, with no timer or request.
@@ -2258,19 +2938,20 @@ function dispatchIssuer(configuration, startIssuer) {
 }
 
 // --- Issuer dispatches ---
-dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://global.americanexpress.com/offers","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*americanexpress\\.com/.*$"],"patterns":["^https://global\\.americanexpress\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://global.americanexpress.com/offers","version":"1.12.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*americanexpress\\.com/.*$"],"patterns":["^https://global\\.americanexpress\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue, registerIssuerAction) {
 // --- Issuer body: amex-offer-lite ---
 (function () {
     'use strict';
 
     // Source: core/state.js
     const SETTINGS = Object.freeze({
-        version: "1.11.1", capabilities: {"activation":true,"scope":"card"}, workflow: "amex-combination",
+        version: "1.12.0", capabilities: {"activation":true,"scope":"card"}, workflow: "amex-combination",
         requestGapMs: 500,
         rateLimitCooldownMs: 120000,
         requestTimeoutMs: 30000,
         savedCardsKey: 'card_offer_hub_amex_saved_cards_v1',
         savedOffersKey: 'card_offer_hub_amex_saved_offers_v1',
+        savedCreditsKey: 'card_offer_hub_amex_saved_credits_v1',
         cooldownKey: 'card_offer_hub_amex_cooldown_v1',
         functionsBase: 'https://functions.americanexpress.com'
     });
@@ -2449,6 +3130,12 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
     // Source: core/saved-cards.js
     const SAVED_CARDS_SCHEMA_VERSION = 2;
 
+    // "supplementary" joined the snapshot later. A card saved without it keeps no
+    // flag, so the credit check knows it still has to look the role up.
+    function savedCardFields({ token, cardName, supplementary }) {
+        return { token, cardName, ...(typeof supplementary === 'boolean' ? { supplementary } : {}) };
+    }
+
     function validateSavedCards(snapshot) {
         if (!snapshot || ![1, SAVED_CARDS_SCHEMA_VERSION].includes(snapshot.schemaVersion) || typeof snapshot.detected !== 'boolean' ||
             !Array.isArray(snapshot.accounts) || !Array.isArray(snapshot.whitelist)) {
@@ -2467,7 +3154,7 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
             throw new Error('Saved card settings are incomplete or invalid.');
         }
         return {
-            accounts: snapshot.accounts.map(({ token, cardName }) => ({ token, cardName })),
+            accounts: snapshot.accounts.map(savedCardFields),
             whitelist: new Set(snapshot.whitelist),
             cardPriority: priorityOrder,
             detected: snapshot.detected
@@ -2486,7 +3173,7 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
             GM_setValue(SETTINGS.savedCardsKey, {
                 schemaVersion: SAVED_CARDS_SCHEMA_VERSION,
                 detected: state.detected,
-                accounts: state.accounts.map(({ token, cardName }) => ({ token, cardName })),
+                accounts: state.accounts.map(savedCardFields),
                 whitelist: [...state.whitelist],
                 priorityOrder: normalizeCardPriority()
             });
@@ -2599,6 +3286,31 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         }
     }
 
+    // Source: core/saved-credits.js
+    const SAVED_CREDITS_SCHEMA_VERSION = 1;
+
+    function readSavedCreditCards() {
+        const snapshot = GM_getValue(SETTINGS.savedCreditsKey, null);
+        if (snapshot === null) return [];
+        if (snapshot.schemaVersion !== SAVED_CREDITS_SCHEMA_VERSION || !Array.isArray(snapshot.cards)) {
+            throw new Error('Saved card credits have an unrecognized format and were not overwritten.');
+        }
+        return snapshot.cards;
+    }
+
+    // Save after every card, so a run that stops early keeps what it already read.
+    // Cards you no longer select are dropped: nothing would refresh them again.
+    function saveCardCredits(account, { credits, unrecognized }) {
+        const selectedTokens = new Set(selectedAccounts().map(selected => selected.token));
+        const otherCards = readSavedCreditCards().filter(card => card.accountToken !== account.token && selectedTokens.has(card.accountToken));
+        try {
+            GM_setValue(SETTINGS.savedCreditsKey, { schemaVersion: SAVED_CREDITS_SCHEMA_VERSION,
+                cards: [...otherCards, { accountToken: account.token, cardName: account.cardName, checkedAt: Date.now(), unrecognized, credits }] });
+        } catch {
+            throw new Error('Could not save card credits; check Tampermonkey storage.');
+        }
+    }
+
     // Source: core/page-state.js
     // The captured Amex page uses uncached Transit immutable maps/lists and JSON maps.
     // Parse data only: never evaluate the page's initial-state script.
@@ -2661,13 +3373,13 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         };
     }
 
-    function filteredOfferSummary(groups, plannedCount) {
-        const pairs = groups.flatMap((group) => group.accounts).filter(({ offer }) => offer.status === 'ELIGIBLE');
-        const eligibleCards = new Set(pairs.map(({ account }) => account.token)).size;
-        const completeCards = selectedAccounts().filter((account) => state.scanReports.get(account.token)?.startsWith('Complete')).length;
-        const eligibleGroups = groups.filter((group) => group.accounts.some(({ offer }) => offer.status === 'ELIGIBLE')).length;
-        return `${groups.length} distinct offers · ${eligibleGroups} eligible · ${plannedCount} planned on one card each · ${eligibleCards} eligible cards. `
-            + `Coverage: ${completeCards}/${selectedAccounts().length} cards fully scanned${completeCards < selectedAccounts().length ? ' — counts so far' : ''}.`;
+    // The tabs already count offers. This line speaks up only when some selected
+    // cards have no complete scan, because those counts can still grow.
+    function scanCoverageSummary() {
+        const accounts = selectedAccounts();
+        const completeCards = accounts.filter((account) => state.scanReports.get(account.token)?.startsWith('Complete')).length;
+        return !state.offersByAccount.size || completeCards === accounts.length ? ''
+            : `${completeCards} of ${accounts.length} cards fully scanned — counts so far.`;
     }
 
     // Source: core/offer-reward.js
@@ -2771,14 +3483,14 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
     // Source: api/transport.js
     // Call only while holding a request slot. Same-offer enrollments share one slot;
     // scan requests and different offers each acquire their own slot.
-    async function sendJsonRequest(url, { body, accountToken, source = 'WEB', observe = () => {}, validateResponse = () => {} } = {}) {
+    async function sendJsonRequest(url, { body, accountToken, source = 'WEB', headers: endpointHeaders, observe = () => {}, validateResponse = () => {} } = {}) {
         requireActiveRequest();
         if (accountToken) assertWhitelisted(accountToken);
         let timeoutId;
         try {
             const controller = new AbortController();
             timeoutId = setTimeout(() => controller.abort(), SETTINGS.requestTimeoutMs);
-            const headers = { Accept: 'application/json', 'ce-source': source, 'one-data-correlation-id': crypto.randomUUID() };
+            const headers = { ...(endpointHeaders || { Accept: 'application/json', 'ce-source': source, 'one-data-correlation-id': crypto.randomUUID() }) };
             if (body) headers['Content-Type'] = 'application/json';
             const response = await fetchTreatingNetworkErrorAsRateLimit(url, {
                 method: body ? 'POST' : 'GET', credentials: 'include', headers,
@@ -2817,6 +3529,9 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
     }
 
     // Source: api/accounts.js
+    // Same-origin account list. Card detection and the signed-in check both read it.
+    const AMEX_MEMBER_URL = 'https://global.americanexpress.com/api/servicing/v1/member';
+
     // Same rule as Amex's own card switcher: a card is canceled when either status
     // list says CANCELED. Canceled cards cannot take offers, so they are never listed.
     function isCanceledAmexAccount(account) {
@@ -2824,9 +3539,16 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         return statuses.some(value => typeof value === 'string' && value.toUpperCase() === 'CANCELED');
     }
 
+    // An additional cardholder's card shares the primary card's credits. Amex marks
+    // it with relationship SUPP, or lists it under the primary card.
+    function isSupplementaryAmexAccount(account, nestedUnderPrimary) {
+        const relationship = account.account?.relationship ?? account.relationship;
+        return typeof relationship === 'string' && relationship ? relationship.toUpperCase() !== 'BASIC' : nestedUnderPrimary;
+    }
+
     function normalizeAccounts(accountList) {
         const accounts = new Map();
-        function visit(account) {
+        function visit(account, nestedUnderPrimary) {
             if (!account || typeof account !== 'object') return;
             // A canceled basic card can still carry active supplementary cards below.
             if (typeof account.account_token === 'string' && account.account_token && !isCanceledAmexAccount(account)) {
@@ -2835,12 +3557,13 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
                 const displayNumber = account.account?.display_account_number || '';
                 accounts.set(account.account_token, {
                     token: account.account_token,
-                    cardName: [cardType, cardholder, displayNumber ? `(${displayNumber})` : ''].filter(Boolean).join(' · ')
+                    cardName: [cardType, cardholder, displayNumber ? `(${displayNumber})` : ''].filter(Boolean).join(' · '),
+                    supplementary: isSupplementaryAmexAccount(account, nestedUnderPrimary)
                 });
             }
-            if (Array.isArray(account.supplementary_accounts)) account.supplementary_accounts.forEach(visit);
+            if (Array.isArray(account.supplementary_accounts)) account.supplementary_accounts.forEach(nested => visit(nested, true));
         }
-        accountList.forEach(visit);
+        accountList.forEach(account => visit(account, false));
         return [...accounts.values()];
     }
 
@@ -2865,7 +3588,7 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
             }
         }
         // One fallback or explicit refresh request; never iterate through cards here.
-        const member = await requestJson('https://global.americanexpress.com/api/servicing/v1/member', {
+        const member = await requestJson(AMEX_MEMBER_URL, {
             validateResponse: payload => Array.isArray(payload?.accounts) && normalizeAccounts(payload.accounts).length > 0
         });
         if (!Array.isArray(member?.accounts)) throw new Error('Account-list format was not recognized. Open the Amex Offers page and reload.');
@@ -2949,6 +3672,63 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
             onProgress([...collected.values()]);
         }
         return { offers: [...collected.values()], viewErrors };
+    }
+
+    // Source: api/credits.js
+    // Statement-credit trackers for one card: what each credit is worth this period,
+    // how much is used and when the period ends. The contract comes from public
+    // projects that read it, not from a capture of our own; see docs/credit-tracking.md.
+    const CREDIT_TRACKERS_ENDPOINT = 'ReadBestLoyaltyBenefitsTrackers.v1';
+    // Only these two headers are known to work here. The extra Offers headers could
+    // fail the CORS preflight, which would look exactly like a rate limit.
+    const CREDIT_TRACKERS_HEADERS = Object.freeze({ Accept: '*/*' });
+    // Spend-to-unlock goals and lounge visits are not money that expires.
+    const IGNORED_TRACKER_CATEGORIES = Object.freeze(['spend', 'access']);
+
+    function creditAmount(value) {
+        const text = String(value ?? '').trim().replace(/^\$/, '').replace(/,/g, '');
+        return /^\d+(\.\d+)?$/.test(text) ? Number(text) : null;
+    }
+
+    function creditDate(value) {
+        const date = /^\d{4}-\d{2}-\d{2}/.exec(String(value ?? ''))?.[0];
+        const parsed = new Date(`${date}T00:00:00Z`);
+        return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date ? date : null;
+    }
+
+    // Returns null for a tracker that is not a money credit and 'unrecognized' for
+    // one that should be but cannot be read. Amounts are never guessed.
+    function normalizeCreditTracker(entry) {
+        if (!entry || typeof entry !== 'object') return 'unrecognized';
+        const category = String(entry.category || '').toLowerCase();
+        const unit = String(entry.tracker?.targetUnit || '').toUpperCase();
+        if (IGNORED_TRACKER_CATEGORIES.includes(category) || (unit && unit !== 'MONETARY')) return null;
+        const total = creditAmount(entry.tracker?.targetAmount), used = creditAmount(entry.tracker?.spentAmount);
+        const remaining = creditAmount(entry.tracker?.remainingAmount) ?? (total !== null && used !== null ? Math.max(0, total - used) : null);
+        const start = creditDate(entry.periodStartDate), end = creditDate(entry.periodEndDate);
+        const id = entry.sorBenefitId || entry.benefitId, name = entry.benefitName || entry.progress?.title;
+        if (category !== 'usage' || !total || remaining === null || remaining > total || !start || !end || end < start
+            || typeof id !== 'string' || !id || typeof name !== 'string' || !name.trim()) return 'unrecognized';
+        return { id, name: name.replace(/\s+/g, ' ').trim(), total, remaining, symbol: entry.tracker.targetCurrencySymbol || '$', start, end };
+    }
+
+    function normalizeCreditTrackers(payload, accountToken) {
+        // Some answers leave the token out; one that names another card is not ours.
+        const blocks = Array.isArray(payload) ? payload.filter(block => block && (!block.accountToken || block.accountToken === accountToken)) : [];
+        if (!blocks.length || blocks.some(block => !Array.isArray(block.trackers))) {
+            throw new Error('Amex returned a credit list this version does not recognize.');
+        }
+        const normalized = blocks.flatMap(block => block.trackers).map(normalizeCreditTracker).filter(Boolean);
+        return { credits: normalized.filter(credit => credit !== 'unrecognized'), unrecognized: normalized.filter(credit => credit === 'unrecognized').length };
+    }
+
+    async function readCardCredits(accountToken) {
+        let result;
+        await requestJson(`${SETTINGS.functionsBase}/${CREDIT_TRACKERS_ENDPOINT}`, {
+            accountToken, headers: CREDIT_TRACKERS_HEADERS, body: [{ accountToken, locale: 'en-US', limit: 'ALL' }],
+            validateResponse: payload => { result = normalizeCreditTrackers(payload, accountToken); return true; }
+        });
+        return result;
     }
 
     // Source: api/enrollment-contract.js
@@ -3341,6 +4121,91 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         });
     }
 
+    // Source: workflows/session-keep-alive.js
+    // "Keep me signed in": after one click, read the account list every few minutes
+    // for up to an hour. It is the same same-origin read card detection uses, sent
+    // through the tab lock and the serial request slot like every other request.
+    // A task here or in another tab already uses the session, so the check skips then.
+    async function runAmexSignedInCheck() {
+        if (state.busy || state.requestInFlight || Date.now() < state.cooldownUntil) return 'skipped';
+        if (!navigator.locks?.request) throw new Error('This browser does not support the required tab lock. Use current Chrome.');
+        return navigator.locks.request("amex-offer-lite", { ifAvailable: true }, async lock => {
+            if (!lock || state.busy) return 'skipped';
+            state.busy = 'keep-alive';
+            state.cancelRequested = false;
+            render();
+            try {
+                restorePacing();
+                await requestJson(AMEX_MEMBER_URL, { validateResponse: payload => Array.isArray(payload?.accounts) });
+                return 'checked';
+            } catch (error) {
+                if (error instanceof HttpStatusError && [401, 403].includes(error.status)) {
+                    throw new Error(`Amex answered HTTP ${error.status}: you are probably signed out. Sign in, then start again.`);
+                }
+                throw error;
+            } finally {
+                state.busy = null;
+                state.cancelRequested = false;
+                render();
+            }
+        });
+    }
+
+    const amexSessionKeepAlive = createHubSessionKeepAlive({
+        runCheck: runAmexSignedInCheck,
+        onChange: () => renderControls()
+    });
+
+    function toggleSessionKeepAlive() {
+        if (amexSessionKeepAlive.getStatus().active) amexSessionKeepAlive.stop();
+        else amexSessionKeepAlive.start();
+    }
+
+    // Source: workflows/credits.js
+    // Reads the credit trackers of your selected primary cards, one request per card,
+    // only after a click in the Card credits dialog. It never changes anything at Amex.
+    function creditCheckBlockedReason() {
+        if (state.busy) return 'Wait for the current Amex action to finish.';
+        if (!state.detected || !selectedAccounts().length) return 'Detect and select your cards in the Amex panel first.';
+        if (Date.now() < state.cooldownUntil) return 'Amex is cooling down after a rate limit. Try again when the timer ends.';
+        return state.storageError || state.savedCardsError;
+    }
+
+    // Cards saved by an older version do not say whether they are supplementary.
+    // Page data usually answers; otherwise this is one account-list request.
+    async function resolveSupplementaryCards() {
+        if (selectedAccounts().every(account => typeof account.supplementary === 'boolean')) return;
+        const { accounts } = await detectAccountSnapshot();
+        const roles = new Map(accounts.map(account => [account.token, account.supplementary]));
+        for (const account of state.accounts) if (roles.has(account.token)) account.supplementary = roles.get(account.token);
+        persistCardSettings();
+    }
+
+    async function startCreditCheck(report = () => {}) {
+        const tell = message => { setStatus(message); report(message); };
+        const blockedReason = creditCheckBlockedReason();
+        if (blockedReason) return tell(blockedReason);
+        let checked = 0, found = 0, unrecognized = 0, cardName = '';
+        return runAmexAction('credits', async () => {
+            tell('Checking which cards are primary cards…');
+            await resolveSupplementaryCards();
+            const accounts = selectedAccounts().filter(account => !account.supplementary);
+            if (!accounts.length) return tell('Only additional-cardholder cards are selected. Their credits belong to the primary card; select it to check them.');
+            for (const account of accounts) {
+                requireActiveRequest();
+                cardName = account.cardName;
+                tell(`Checking credits ${checked + 1}/${accounts.length}: ${cardName}`);
+                const result = await readCardCredits(account.token);
+                saveCardCredits(account, result);
+                checked++;
+                found += result.credits.length;
+                unrecognized += result.unrecognized;
+            }
+            tell(`Checked ${checked} ${checked === 1 ? 'card' : 'cards'}: ${found} ${found === 1 ? 'credit' : 'credits'} found.`
+                + (unrecognized ? ` ${unrecognized} more could not be read; check them at Amex.` : ''));
+        }, error => tell(`${cardName ? `Stopped at ${cardName}: ` : ''}${error.message} ${checked} ${checked === 1 ? 'card was' : 'cards were'} checked and saved.`));
+    }
+
     // Source: ui/styles.js
     const PANEL_STYLES = HUB_DESIGN_STYLES + `
     .card.drop-target{background:var(--hub-tint);outline:2px dashed var(--hub-accent);outline-offset:-2px}
@@ -3380,8 +4245,8 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         panelRoot.id = PANEL_ELEMENT_ID;
         const shadow = panelRoot.attachShadow({ mode: 'open' });
         const scope = `<div class="actions hub-scope-actions"><button id="btn-detect" aria-label="Detect cards">Detect cards</button><button id="btn-refresh-cards" aria-label="Refresh cards">Refresh cards</button></div>
-            <p id="whitelist-summary" class="muted"></p><div id="card-list" class="cards"></div>
-            <p class="muted hub-fine-print">Drag cards or use the arrows to change priority.</p><p id="saved-cards-status" class="muted hub-fine-print" role="status"></p>`;
+            <p id="whitelist-summary" class="muted hub-fine-print"></p><div id="card-list" class="cards"></div>
+            <p id="saved-cards-status" class="storage-error hub-fine-print" role="alert"></p>`;
         let markup = hubWorkflowMarkup(scope, { bank: 'Amex', template: offerWorkflow, offerView: true });
         for (const [from, to] of Object.entries({ body: 'content', scan: 'btn-scan', stop: 'btn-stop', search: 'input-search', add: 'btn-enroll-all', offers: 'offer-list', counts: 'offer-summary', 'workspace-cache': 'saved-offers-status' })) {
             markup = markup.replace(`id="${from}"`, `id="${to}"`);
@@ -3409,14 +4274,13 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         toggle.id = 'btn-toggle';
         toggle.onclick = () => { state.minimized = !state.minimized; persistViewSettings(); renderControls(); };
         const footer = shadow.querySelector('footer');
-        const activity = element('details');
-        activity.append(element('summary', 'Activity'));
         const logs = element('div', '', 'logs');
         logs.id = 'logs';
-        activity.append(logs);
+        at('hub-speed-and-logs').append(logs);
         const cooldown = element('p', '', 'muted');
         cooldown.id = 'cooldown';
-        footer.append(cooldown, activity);
+        footer.append(cooldown);
+        hubMountSessionKeepAliveControl(shadow, { onToggle: toggleSessionKeepAlive });
         decorateHubPanel(shadow, SETTINGS.version);
         hubEnablePanelDrag(shadow, { storage: amexStorage, storageKey: `${"amex-offer-lite"}:panel-position` });
         shadow.getElementById('btn-toggle').setAttribute('aria-label', 'Minimize Amex panel');
@@ -3494,13 +4358,13 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         checkbox.onchange = () => setCardWhitelisted(account.token, checkbox.checked);
         const details = element('div', '', 'card-info');
         details.append(element('div', account.cardName));
-        details.append(element('div', state.scanReports.get(account.token) || (checkbox.checked ? 'Whitelisted · not scanned' : 'Not whitelisted'), 'card-report'));
+        // One line per card: the counts, or why there are none. A complete scan needs no label.
         const counts = accountOfferCounts(account.token);
-        if (counts) {
-            details.append(element('div', `${counts.complete ? '' : 'Observed so far: '}${counts.eligible} eligible · ${counts.enrolled} added · ${counts.total} total`, 'card-counts'));
-            const scannedAt = state.offerScanTimes.get(account.token);
-            if (scannedAt) details.append(element('div', `Last scan: ${new Date(scannedAt).toLocaleString()}`, 'card-report'));
-        }
+        if (counts) details.append(element('div', `${counts.complete ? '' : 'Observed so far: '}${counts.eligible} eligible · ${counts.enrolled} added · ${counts.total} total`, 'card-counts'));
+        const report = state.scanReports.get(account.token) || (checkbox.checked ? 'Not scanned yet' : '');
+        if (report && report !== 'Complete') details.append(element('div', report, 'card-report'));
+        const scannedAt = state.offerScanTimes.get(account.token);
+        if (scannedAt) details.title = `Last scan: ${new Date(scannedAt).toLocaleString()}`;
         row.append(checkbox, details, cardPriorityControls(account, index, cardCount));
         makeCardDropTarget(row, account);
         return row;
@@ -3511,40 +4375,39 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         if (!list) return;
         list.replaceChildren();
         const count = selectedAccounts().length;
-        uiElement('whitelist-summary').textContent = state.detected
-            ? `${count} of ${state.accounts.length} cards selected, highest offer priority first. Only checked cards are scanned or enrolled.`
-            : 'Detect cards to choose them. New cards are never selected automatically.';
+        const incomplete = selectedAccounts().filter(account => state.scanReports.get(account.token)?.startsWith('Incomplete')).length;
+        hubRenderScopeSummary(panelRoot.shadowRoot, { selected: count, total: state.accounts.length, note: incomplete ? `${incomplete} incomplete` : '' });
         const missingCount = state.whitelist.size - count;
-        if (state.detected && missingCount) {
-            uiElement('whitelist-summary').textContent += ` ${missingCount} saved selections are absent from this card list and will not be scanned.`;
-        }
-        const savedCardsStatus = uiElement('saved-cards-status');
-        savedCardsStatus.textContent = state.savedCardsError || (state.savedCardsReady
-            ? 'Saved in Tampermonkey. Your cards, whitelist and offer priority survive page reloads.'
-            : 'Your card list, whitelist and offer priority will be saved after detection.');
-        savedCardsStatus.className = `${state.savedCardsError ? 'storage-error' : 'muted'} hub-fine-print`;
+        uiElement('whitelist-summary').textContent = !state.detected ? 'New cards are never selected automatically.'
+            : missingCount ? `${missingCount} saved ${missingCount === 1 ? 'selection is' : 'selections are'} missing from this card list and will not be scanned.` : '';
+        uiElement('saved-cards-status').textContent = state.savedCardsError;
         const accounts = prioritizedAccounts();
         accounts.forEach((account, index) => list.append(cardRow(account, index, accounts.length)));
     }
 
     // Source: ui/offers.js
     function offerTargetLine(group, plannedOffer) {
-        if (plannedOffer) {
-            const otherEligibleCards = new Set(group.accounts
-                .filter(({ account, offer }) => offer.status === 'ELIGIBLE' && account.token !== plannedOffer.account.token)
-                .map(({ account }) => account.token)).size;
-            return element('p', `Goes to ${plannedOffer.account.cardName}`
-                + (otherEligibleCards ? ` · ${otherEligibleCards} other eligible ${otherEligibleCards === 1 ? 'card is' : 'cards are'} skipped` : ''),
-            'offer-target');
-        }
+        if (plannedOffer) return element('p', `Goes to ${plannedOffer.account.cardName}`, 'offer-target');
         const settledCard = group.accounts.find(({ offer }) => ['ENROLLED', 'ON_OTHER_CARD', 'UNCONFIRMED'].includes(offer.status));
         if (!settledCard) return null;
-        const settledText = {
+        return element('p', {
             ENROLLED: `Already on ${settledCard.account.cardName}`,
             ON_OTHER_CARD: 'Amex says it is already on another of your cards',
             UNCONFIRMED: `Unconfirmed on ${settledCard.account.cardName}`
-        }[settledCard.offer.status];
-        return element('p', `${settledText} · no other card will be used for this offer`, 'offer-target');
+        }[settledCard.offer.status], 'offer-target');
+    }
+
+    // Per-card status stays one click away, so a shared offer is not seven lines tall.
+    function offerCardDetails(accounts) {
+        const counts = offerGroupCounts(accounts);
+        const details = element('details');
+        details.append(element('summary', `Eligible on ${counts.eligibleCards} cards · Added on ${counts.enrolledCards} · Seen on ${counts.seenCards}`, 'offer-counts'));
+        const badges = element('div', '', 'badges');
+        for (const { account, offer } of accounts) {
+            badges.append(element('span', `${account.cardName} · ${offerBadgeLabel(offer)}`, `badge ${offer.status.toLowerCase()}`));
+        }
+        details.append(badges);
+        return details;
     }
 
     function offerBadgeLabel(accountOffer) {
@@ -3575,7 +4438,7 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         // Allocate once for the whole list; every tile reads its own card from the plan.
         const plannedByOffer = new Map(enrollmentPlan().map((plannedOffer) => [plannedOffer.offer.groupKey, plannedOffer]));
         const summary = uiElement('offer-summary');
-        if (summary) summary.textContent = filteredOfferSummary(groups, groups.filter(group => plannedByOffer.has(group.offer.groupKey)).length);
+        if (summary) summary.textContent = scanCoverageSummary();
         const savedStatus = uiElement('saved-offers-status');
         const scanTimes = selectedAccounts().map((account) => state.offerScanTimes.get(account.token)).filter((time) => time > 0);
         savedStatus.textContent = state.savedOffersError || (scanTimes.length
@@ -3601,19 +4464,14 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
             const title = element('div', '', 'offer-title');
             title.append(element('strong', offer.name));
             title.append(offerEnrollButton(group, plannedOffer));
-            item.append(title, element('p', offer.description, 'muted'));
-            item.append(hubOfferWorthLabel(reward, 'p'));
-            const counts = offerGroupCounts(accounts);
-            item.append(element('p', `Eligible on ${counts.eligibleCards} cards · Added on ${counts.enrolledCards} · Seen on ${counts.seenCards}`, 'offer-counts'));
+            const facts = element('div', '', 'offer-facts');
+            facts.append(hubOfferWorthLabel(reward, 'span'));
+            if (offer.expiry) facts.append(element('span', offer.expiry));
+            item.append(title, element('p', offer.description, 'muted'), facts);
             const target = offerTargetLine(group, plannedOffer);
             if (target) item.append(target);
-            if (offer.expiry) item.append(element('p', offer.expiry, 'muted'));
             if (!offer.enrollable) item.append(element('p', 'Informational offer · open Amex to view its terms.', 'muted'));
-            const badges = element('div', '', 'badges');
-            for (const { account, offer: accountOffer } of accounts) {
-                badges.append(element('span', `${account.cardName} · ${offerBadgeLabel(accountOffer)}`, `badge ${accountOffer.status.toLowerCase()}`));
-            }
-            item.append(badges);
+            item.append(offerCardDetails(accounts));
             list.append(item);
         }
     }
@@ -3623,9 +4481,9 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         if (!uiElement('btn-detect')) return;
         const coolingDown = Date.now() < state.cooldownUntil;
         const detect = uiElement('btn-detect');
-        detect.disabled = Boolean(state.busy) || state.detected || coolingDown || Date.now() < state.discoveryRetryAt;
-        hubSetActionLabel(detect, 'Detect cards', state.detected ? state.accounts.length : null);
-        detect.classList.toggle('primary', !state.detected);
+        detect.hidden = state.detected;
+        detect.disabled = Boolean(state.busy) || coolingDown || Date.now() < state.discoveryRetryAt;
+        detect.classList.add('primary');
         const refresh = uiElement('btn-refresh-cards');
         refresh.hidden = !state.detected;
         refresh.disabled = Boolean(state.busy) || coolingDown || Date.now() < state.discoveryRetryAt;
@@ -3645,6 +4503,8 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
         toggle.setAttribute('aria-expanded', String(!state.minimized));
         const remainingSeconds = Math.max(0, Math.ceil((state.cooldownUntil - Date.now()) / 1000));
         uiElement('cooldown').textContent = remainingSeconds ? `Cooling down: ${remainingSeconds}s. Restart manually afterward.` : '';
+        renderHubSessionKeepAliveControl(panelRoot.shadowRoot, amexSessionKeepAlive.getStatus(),
+            { startBlockedReason: state.storageError ? 'Resolve the storage error before keeping the session signed in.' : '' });
     }
 
     function renderStatus() {
@@ -3685,12 +4545,13 @@ dispatchIssuer({"id":"amex-offer-lite","label":"Amex","offersUrl":"https://globa
             if (!panelRoot?.isConnected) createUI();
         }).observe(document.documentElement, { childList: true, subtree: true });
         setInterval(refreshTimers, 1000);
+        registerIssuerAction('checkCredits', { blockedReason: creditCheckBlockedReason, start: startCreditCheck, stop: cancelRun });
     }
 })();
 // --- End issuer body: amex-offer-lite ---
 });
 
-dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"https://deals.merchant-rewards.com/","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*bankofamerica\\.com/.*$","^https://deals\\.merchant-rewards\\.com/.*$"],"patterns":["^https://deals\\.merchant-rewards\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"https://deals.merchant-rewards.com/","version":"1.12.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*bankofamerica\\.com/.*$","^https://deals\\.merchant-rewards\\.com/.*$"],"patterns":["^https://deals\\.merchant-rewards\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue, registerIssuerAction) {
 // --- Issuer body: bofa-offer-lite ---
 (function () {
     'use strict';
@@ -3698,7 +4559,7 @@ dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"htt
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"account"}, workflow: "account",
-        id: "bofa-offer-lite", name: "BankAmeriDeals Lite", version: "1.11.1",
+        id: "bofa-offer-lite", name: "BankAmeriDeals Lite", version: "1.12.0",
         gapMilliseconds: 500, timeoutMilliseconds: 45000, pageSize: 24,
         defaultCooldownMilliseconds: 300000
     };
@@ -4043,8 +4904,6 @@ dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"htt
         panel.getElementById('consent').disabled = blocked;
         panel.getElementById('scan').disabled = blocked;
         panel.getElementById('stop').disabled = !state.busy || state.stopRequested;
-        const available = state.offers.filter(offer => offer.eligible && !offer.activated).length;
-        panel.getElementById('counts').textContent = `${state.offers.length} offers · ${available} available · ${state.confirmed} added this run`;
         renderHubWorkflow(panel, { template: offerWorkflow, readOnly: !SETTINGS.capabilities.activation, count: offerWorkflow.preview().length, hasScope: state.consent, needsScan: state.needsScan,
             busy: state.busy, storageError: state.storageError, coolingDown: Date.now() < state.cooldownUntil, skipped: offerWorkflow.skippedCount(),
             progress: state.activeAction === 'add' && state.total ? { completed: state.completed, total: state.total } : null });
@@ -4060,7 +4919,7 @@ dispatchIssuer({"id":"bofa-offer-lite","label":"BankAmeriDeals","offersUrl":"htt
 // --- End issuer body: bofa-offer-lite ---
 });
 
-dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://secure.chase.com/web/auth/dashboard","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*chase\\.com/.*$"],"patterns":["^https://secure\\.chase\\.com/.*$"],"runAt":"document-start","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://secure.chase.com/web/auth/dashboard","version":"1.12.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*chase\\.com/.*$"],"patterns":["^https://secure\\.chase\\.com/.*$"],"runAt":"document-start","noFrames":true}, function (GM_getValue, GM_setValue, registerIssuerAction) {
 // --- Issuer body: chase-offer-lite ---
 (function () {
     'use strict';
@@ -4068,7 +4927,7 @@ dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://sec
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"card"}, workflow: "per-card",
-        id: "chase-offer-lite", name: "Chase Offer Lite", version: "1.11.1",
+        id: "chase-offer-lite", name: "Chase Offer Lite", version: "1.12.0",
         gapMilliseconds: 500, timeoutMilliseconds: 45000,
         defaultCooldownMilliseconds: 300000
     };
@@ -4724,6 +5583,52 @@ dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://sec
         }, 'add');
     }
 
+    // Source: workflows/session-keep-alive.js
+    // "Keep me signed in": after one click, read one card's offer list every few
+    // minutes for up to an hour. It reuses the read contract and headers the Chase
+    // page itself last used, on the card that request named. The response is only a
+    // signed-in check; saved offers and selections stay untouched.
+    // A task here or in another tab already uses the session, so the check skips then.
+    async function runChaseSignedInCheck() {
+        if (state.busy || state.requestInFlight || Date.now() < state.cooldownUntil) return 'skipped';
+        const session = currentSession();
+        if (!navigator.locks?.request) throw new Error('This browser does not support the required tab lock. Use current Chrome.');
+        return navigator.locks.request(SETTINGS.id, { ifAvailable: true }, async lock => {
+            if (!lock || state.busy) return 'skipped';
+            state.busy = true;
+            state.activeAction = 'keep-alive';
+            state.stopRequested = false;
+            renderPanel();
+            chaseReadScope = { identity: session.enterprisePartyIdentifier, accountIds: new Set([session.accountId]) };
+            try {
+                restorePacing();
+                await requestJson(buildOffersRequest(session.accountId));
+                return 'checked';
+            } catch (error) {
+                if (error.requestUnconfirmed) {
+                    throw new Error('Chase did not answer the signed-in check. If Chase shows you signed out, sign in, then start again.');
+                }
+                throw error;
+            } finally {
+                chaseReadScope = null;
+                state.busy = false;
+                state.activeAction = null;
+                state.stopRequested = false;
+                renderPanel();
+            }
+        });
+    }
+
+    const chaseSessionKeepAlive = createHubSessionKeepAlive({
+        runCheck: runChaseSignedInCheck,
+        onChange: () => renderPanel()
+    });
+
+    function toggleSessionKeepAlive() {
+        if (chaseSessionKeepAlive.getStatus().active) chaseSessionKeepAlive.stop();
+        else chaseSessionKeepAlive.start();
+    }
+
     // Source: ui/styles.js
     const PANEL_STYLES = HUB_DESIGN_STYLES;
 
@@ -4741,6 +5646,7 @@ dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://sec
         document.body.appendChild(host);
         state.panel = panel;
         panel.querySelector('.hub-search-rule').textContent = 'Both actions add across your selected cards, including offers hidden by search.';
+        hubMountSessionKeepAliveControl(panel, { onToggle: toggleSessionKeepAlive });
         renderPanel();
     }
 
@@ -4779,6 +5685,8 @@ dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://sec
         reason.hidden = !reason.textContent;
         hubRenderTaskProgress(panel, { busy: Boolean(state.busy), completed: state.completed, total: state.total });
         hubRenderSearchControls(panel);
+        renderHubSessionKeepAliveControl(panel, chaseSessionKeepAlive.getStatus(),
+            { startBlockedReason: state.storageError ? 'Resolve the storage error before keeping the session signed in.' : '' });
     }
 
     // Source: ui/render.js
@@ -4824,10 +5732,7 @@ dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://sec
         const blocked = state.busy || Boolean(state.storageError);
         panel.getElementById('status').textContent = state.status;
         panel.getElementById('storage-error').textContent = state.storageError;
-        const scopeOffers = state.offers.filter(offer => state.selected.has(offer.accountId));
-        const newCount = offerWorkflow.preview().length;
-        const activatedCount = scopeOffers.filter(offer => offer.status === 'ACTIVATED').length;
-        panel.getElementById('counts').textContent = `${newCount} available · ${activatedCount} added`;
+        hubRenderScopeSummary(panel, { selected: state.accounts.filter(card => state.selected.has(card.accountId)).length, total: state.accounts.length });
         const cards = panel.getElementById('cards');
         cards.replaceChildren();
         if (!state.accounts.length) {
@@ -4867,7 +5772,7 @@ dispatchIssuer({"id":"chase-offer-lite","label":"Chase","offersUrl":"https://sec
 // --- End issuer body: chase-offer-lite ---
 });
 
-dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://online.citi.com/US/nga/products-offers/merchantoffers","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*citi\\.com/.*$"],"patterns":["^https://online\\.citi\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://online.citi.com/US/nga/products-offers/merchantoffers","version":"1.12.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*citi\\.com/.*$"],"patterns":["^https://online\\.citi\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue, registerIssuerAction) {
 // --- Issuer body: citi-offer-lite ---
 (function () {
     'use strict';
@@ -4875,7 +5780,7 @@ dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://onlin
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"card"}, workflow: "per-card",
-        id: "citi-offer-lite", name: "Citi Offer Lite", version: "1.11.1",
+        id: "citi-offer-lite", name: "Citi Offer Lite", version: "1.12.0",
         apiBase: '/gcgapi/prod/public/v1',
         retrievePath: '/digital/customers/creditCards/merchantOffers/retrieve',
         enrollmentPath: '/digital/customers/creditCards/accounts/rewards/specialOffers/enrollMerchantOffer',
@@ -5408,8 +6313,7 @@ dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://onlin
             ? `Offers last refreshed: ${new Date(state.lastScanAt).toLocaleString()}` : '';
         panel.getElementById('status').textContent = state.status;
         panel.getElementById('storage-error').textContent = state.storageError;
-        const scopeOffers = state.offers.filter(offer => state.selected.has(offer.accountId));
-        panel.getElementById('counts').textContent = `${scopeOffers.filter(offer => offer.status === 'AVAILABLE').length} available · ${scopeOffers.filter(offer => offer.status === 'ENROLLED').length} added`;
+        hubRenderScopeSummary(panel, { selected: state.accounts.filter(card => state.selected.has(card.accountId)).length, total: state.accounts.length });
         const cards = panel.getElementById('cards');
         cards.replaceChildren();
         if (!state.accounts.length) {
@@ -5446,7 +6350,7 @@ dispatchIssuer({"id":"citi-offer-lite","label":"Citi","offersUrl":"https://onlin
 // --- End issuer body: citi-offer-lite ---
 });
 
-dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://www.kroger.com/savings/cl/coupons/","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*kroger\\.com/.*$"],"patterns":["^https://www\\.kroger\\.com/.*$"],"runAt":"document-start","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://www.kroger.com/savings/cl/coupons/","version":"1.12.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*kroger\\.com/.*$"],"patterns":["^https://www\\.kroger\\.com/.*$"],"runAt":"document-start","noFrames":true}, function (GM_getValue, GM_setValue, registerIssuerAction) {
 // --- Issuer body: kroger-coupon-lite ---
 (function () {
     'use strict';
@@ -5454,7 +6358,7 @@ dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"account"}, workflow: "account",
-        id: "kroger-coupon-lite", name: "Kroger Coupon Lite", version: "1.11.1",
+        id: "kroger-coupon-lite", name: "Kroger Coupon Lite", version: "1.12.0",
         origin: 'https://www.kroger.com',
         gapMilliseconds: 500, timeoutMilliseconds: 30000,
         defaultCooldownMilliseconds: 300000,
@@ -5864,7 +6768,7 @@ dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://
         if (document.getElementById(SETTINGS.id)) return;
         const { host, panel } = createHubWorkflowPanel({
             state, settings: SETTINGS, template: offerWorkflow, bank: 'Kroger', styles: PANEL_STYLES,
-            scopeMarkup: '<p class="muted">Clip all coupons reloads every coupon first, then clips each one Kroger allows. Nothing runs until you click.</p>',
+            scopeMarkup: '<p class="muted">Clip all coupons reloads every coupon first, then clips each one Kroger allows.</p>',
             workflow: { bank: 'Kroger', scanLabel: 'Load coupons',
                 scanDescription: 'Load your Kroger coupons without clipping. Nothing runs until you click.' },
             onScan: loadKrogerCoupons, onAdd: clipAllKrogerCoupons, onStop: stopRun,
@@ -5916,7 +6820,7 @@ dispatchIssuer({"id":"kroger-coupon-lite","label":"Kroger","offersUrl":"https://
 // --- End issuer body: kroger-coupon-lite ---
 });
 
-dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://onlinebanking.usbank.com/digital/servicing/dominjection/cashback-deals","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*usbank\\.com/.*$"],"patterns":["^https://onlinebanking\\.usbank\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://onlinebanking.usbank.com/digital/servicing/dominjection/cashback-deals","version":"1.12.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*usbank\\.com/.*$"],"patterns":["^https://onlinebanking\\.usbank\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue, registerIssuerAction) {
 // --- Issuer body: usbank-offer-lite ---
 (function () {
     'use strict';
@@ -5924,7 +6828,7 @@ dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"account"}, workflow: "account",
-        id: "usbank-offer-lite", name: "US Bank Offer Lite", version: "1.11.1",
+        id: "usbank-offer-lite", name: "US Bank Offer Lite", version: "1.12.0",
         endpoint: '/digital/api/customer-management/graphql/v2',
         gapMilliseconds: 500, timeoutMilliseconds: 45000,
         defaultCooldownMilliseconds: 300000
@@ -6322,7 +7226,7 @@ dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://
         if (document.getElementById(SETTINGS.id)) return;
         const { host, panel } = createHubWorkflowPanel({
             state, settings: SETTINGS, template: offerWorkflow, bank: "US Bank", styles: PANEL_STYLES,
-            scopeMarkup: "<p class=\"muted\">Add all available offers, or select individual offers below.</p>",
+            scopeMarkup: '',
             workflow: { bank: "US Bank", extraReviewMarkup: "<button id=\"activate\" aria-label=\"Add selected offers\">Add selected offers</button><button id=\"select-all\" aria-label=\"Select all available offers\">Select all</button><button id=\"clear\" aria-label=\"Clear offer selection\">Clear selection</button>", readOnly: !SETTINGS.capabilities.activation },
             onScan: scanOffers, onAdd: addAllOffers, onStop: stopRun,
             saveWorkspace, renderOffers, panelStorage: issuerStorage, renderPanel, supportsActivation: SETTINGS.capabilities.activation, offerViewStorage: issuerStorage
@@ -6375,7 +7279,6 @@ dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://
         panel.getElementById('stop').disabled = !state.busy || state.stopRequested;
         panel.getElementById('status').textContent = state.status;
         panel.getElementById('storage-error').textContent = state.storageError;
-        panel.getElementById('counts').textContent = `${state.offers.length} offers · ${available} available · ${state.selected.size} selected · ${state.confirmed}/${state.total} newly confirmed`;
         renderHubWorkflow(panel, { template: offerWorkflow, readOnly: !SETTINGS.capabilities.activation, count: offerWorkflow.preview().length, skipped: offerWorkflow.skippedCount(), needsScan: state.needsScan, busy: state.busy,
             storageError: state.storageError, coolingDown: Date.now() < state.cooldownUntil,
             progress: state.activeAction === 'add' && state.total ? { completed: state.completed, total: state.total } : null });
@@ -6392,7 +7295,7 @@ dispatchIssuer({"id":"usbank-offer-lite","label":"US Bank","offersUrl":"https://
 // --- End issuer body: usbank-offer-lite ---
 });
 
-dispatchIssuer({"id":"wellsfargo-offer-lite","label":"Wells Fargo","offersUrl":"https://web.secure.wellsfargo.com/auth/deals-portal","version":"1.11.1","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*wellsfargo\\.com/.*$"],"patterns":["^https://web\\.secure\\.wellsfargo\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue) {
+dispatchIssuer({"id":"wellsfargo-offer-lite","label":"Wells Fargo","offersUrl":"https://web.secure.wellsfargo.com/auth/deals-portal","version":"1.12.0","entryPatterns":["^https://(?:[a-z0-9-]+\\.)*wellsfargo\\.com/.*$"],"patterns":["^https://web\\.secure\\.wellsfargo\\.com/.*$"],"runAt":"document-idle","noFrames":true}, function (GM_getValue, GM_setValue, registerIssuerAction) {
 // --- Issuer body: wellsfargo-offer-lite ---
 (function () {
     'use strict';
@@ -6400,7 +7303,7 @@ dispatchIssuer({"id":"wellsfargo-offer-lite","label":"Wells Fargo","offersUrl":"
     // Source: core/state.js
     const SETTINGS = {
         capabilities: {"activation":true,"scope":"account"}, workflow: "account",
-        id: "wellsfargo-offer-lite", name: "Wells Fargo Offer Lite", version: "1.11.1",
+        id: "wellsfargo-offer-lite", name: "Wells Fargo Offer Lite", version: "1.12.0",
         retrievePath: '/deals-portal/as/getDeals', enrollmentPath: '/deals-portal/as/activateCLDeal',
         gapMilliseconds: 500, timeoutMilliseconds: 45000, defaultCooldownMilliseconds: 300000
     };
@@ -6727,7 +7630,6 @@ dispatchIssuer({"id":"wellsfargo-offer-lite","label":"Wells Fargo","offersUrl":"
         panel.getElementById('stop').disabled = !state.busy || state.stopRequested;
         panel.getElementById('status').textContent = state.status;
         panel.getElementById('storage-error').textContent = state.storageError;
-        panel.getElementById('counts').textContent = `${state.offers.length} offers · ${state.offers.filter(offer => offer.status === 'AVAILABLE').length} eligible · ${state.offers.filter(offer => ['UNSUPPORTED', 'CONFLICT'].includes(offer.status)).length} skipped · ${state.confirmed}/${state.total} added this run`;
         renderHubWorkflow(panel, { template: offerWorkflow, count: offerWorkflow.preview().length, skipped: offerWorkflow.skippedCount(), hasScope: state.accountConsent,
             needsScan: state.needsScan, busy: state.busy, storageError: state.storageError,
             coolingDown: Date.now() < state.cooldownUntil, readOnly: !SETTINGS.capabilities.activation,

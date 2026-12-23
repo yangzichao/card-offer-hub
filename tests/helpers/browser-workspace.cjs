@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { createBrowserStorageFixture } = require('../amex/helpers/browser-storage.cjs');
 const { showAllOffers } = require('./browser-offer-view.cjs');
+const { openCardPicker } = require('./browser-disclosures.cjs');
 
 async function verifyWorkspaceReload({ page, script, id, bank, requests, activationName, documentStart = false, restoredStatus = /Saved results and selections restored/, cacheNotice = /Last complete scan/ }) {
     const search = page.getByRole('searchbox');
@@ -32,6 +33,7 @@ async function verifyWorkspaceReload({ page, script, id, bank, requests, activat
         await search.fill('');
     }
     await showAllOffers(page);
+    await openCardPicker(page);
     const visibleOffers = before.accounts.length ? before.offers.filter(offer => selectedBefore.includes(offer.accountId)) : before.offers;
     assert.equal(await page.locator('.offer').count(), visibleOffers.length);
     const expectedChecked = selectedBefore.length + Number(before.consent);

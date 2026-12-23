@@ -10,7 +10,7 @@
 - 测试：`tests/<issuer>/` 放脚本回归，`tests/build/` 放构建与发布产物自身的回归。维护记录放 `docs/`。
 - 命名用描述性的长名字，文件宁可多而小，按功能分子目录（`core/` `api/` `workflows/` `ui/`）。一个文件变大之前就拆，不要等它变大。
 - `src/` 模块最后被拼进银行自己的 IIFE：不写 `import` / `export`。公共定义在发布包外层只输出一次，公共名字必须唯一；通过工厂显式传入银行状态、配置和回调，不能读取银行隐含全局变量。
-- 银行清单声明 `capabilities`（`activation` 布尔值与 `scope: card|account`）。离线搜索读取器通过 `savedResultsSource` 指向 `sources` 内的一个文件；只定义无副作用的 `readIssuerSavedResults(bank, readValue)`，不访问会话、不发请求。
+- 银行清单声明 `capabilities`（`activation` 布尔值与 `scope: card|account`）。离线搜索读取器通过 `savedResultsSource` 指向 `sources` 内的一个文件；只定义无副作用的 `readIssuerSavedResults(bank, readValue)`，不访问会话、不发请求。能读取 credit 的银行另用 `savedCreditsSource` 指向 `readIssuerSavedCredits`，规则相同，见 `docs/credit-tracking.md`。
 - 银行清单必须声明 `workflow`，与 `shared/workflows/catalog.json` 中的模板和 scope 匹配。优惠归属、去重与目标分配属于模板；银行 `core/workflow.js` 只转换记录和选择。新增模板/银行前读 `docs/workflow-templates.md`，不要以添加能力或银行名称代替业务模型。
 - 地址优先避免漏匹配：`matches` 覆盖银行主域名及子域名，`adapterMatches` 列出有已知 API 合约的完整 HTTPS 域名并使用 `/*`。其他匹配域名显示优惠入口和缓存搜索。两层路由及 `offersUrl` 必须同步；参见 `docs/website-matching.md`。
 
@@ -27,7 +27,7 @@
 
 这些是发给真人、跑在真实账户页面上的脚本。下面几条不是风格偏好，是安全边界：
 
-- **不自动跑。** 脚本不装任何定时器、不在页面加载后自己发请求。每一个网络请求都要能追溯到用户的一次点击。点了之后可以无人值守跑完，但起点必须是显式的。
+- **不自动跑。** 脚本不装任何定时器、不在页面加载后自己发请求。每一个网络请求都要能追溯到用户的一次点击。点了之后可以无人值守跑完，但起点必须是显式的。唯一的定时请求是 Amex/Chase 的「Keep me signed in」：用户点击才开始，最多 60 分钟、每 4 分钟一个只读请求，可随时停、失败即停、刷新即结束；不要把它扩展成加载即开始、无上限或跨刷新恢复。见 `docs/session-keep-alive.md`。
 - **限速串行。** 同一时刻只有一个请求在飞，间隔从上一个响应完成开始算。429 要按 `Retry-After` 进入冷却，且已有的更长冷却不能被更短的覆盖。发卡行把 429 藏成网络错误时也按限流处理：Amex functions 网关的 429 不带 CORS 头，页面只看到 `Failed to fetch`，所以 Amex 发往该网关的网络错误按 429 冷却并降速。
 - **不自动重试。** 不要盲目重发失败或未确认的优惠。Citi 的单条 HTTP 200 登记结果未确认或登记返回 HTTP 5xx 时保存并跳过，继续其他可用优惠；连续三条登记返回 5xx 且仍有剩余项时暂停，保留未提交队列。读取失败、HTTP 4xx、网络故障、登录异常、限流和存储故障仍停止并要求显式核验。Citi 下次手动点击添加可在同一次操作内先核验缓存状态，再继续尚未提交的优惠；历史失败标记不能永久禁用按钮。Amex 的单条 HTTP 200 登记回答（明确拒绝、`PZN4107` 已在另一张卡、未确认）记录后继续下一个优惠，每个优惠只发一次，被拒的优惠要等下一次手动点击才换卡；连续三条未确认且仍有剩余项时暂停。Amex 用 HTTP 400 加 `isEnrolled: false` 的明确单条拒绝（如 `PZN2001`）同样记为被拒并继续；连续三条 400 拒绝且仍有剩余项时暂停。Amex 的其他 HTTP 错误、网络故障、超时、非 JSON、429 和存储故障仍停止本轮。BankAmeriDeals、US Bank、Wells Fargo 用 `shared/runtime/offer-attempt.js`：单个优惠的问题绝不停止整轮，写入结果不明时先读回核验，读回明确显示仍可添加才重发一次，然后记下并继续；连续三个失败暂停；登录失效、429、会话变化、存储故障仍停止。Kroger 单张券的 HTTP 错误记为未确认并继续。见 `docs/offer-failure-continuation.md`。
 - **只信明确的成功信号。** 服务端没有明确说成功（例如 `isEnrolled === true`）就记成未确认，不要当成功。

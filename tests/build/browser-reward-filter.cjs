@@ -3,6 +3,7 @@ const { mkdirSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const { source, token, offer, responder } = require('../bank-of-america/helpers/userscript-harness.cjs');
+const { openOfferFilters } = require('../helpers/browser-disclosures.cjs');
 
 // Real Chromium on a synthetic Deals page: every request is intercepted and
 // answered with synthetic offers. Storage survives reloads through sessionStorage.
@@ -19,6 +20,7 @@ async function openDeals(page, errors) {
     await page.goto('https://deals.merchant-rewards.com/');
     await page.addScriptTag({ content: source() });
     await page.getByRole('radiogroup', { name: 'Show offers' }).waitFor();
+    await openOfferFilters(page);
     assert.deepEqual(errors, []);
     return {
         total: page.getByRole('combobox', { name: 'Minimum total cash back' }),
@@ -92,13 +94,14 @@ async function main() {
         assert.equal(await summary(page), '2 offers below your minimum are hidden; Add skips them. 2 offers with no listed value are kept.');
         assert.deepEqual(await tabCounts(page), ['2', '1', '3']);
         assert.match(await page.locator('#add').innerText(), /\(2\)/, 'Add counts only the offers still shown');
+        assert.equal(await page.locator('#hub-view-filter-summary').innerText(), 'Filter & sort · Total $20+ · Rate 5%+', 'a folded filter still says it is on');
         mkdirSync(SCREENSHOTS, { recursive: true });
         await page.screenshot({ path: resolve(SCREENSHOTS, 'offer-view.png') });
 
         await controls.keep.uncheck();
         assert.deepEqual(await shownMerchants(page), []);
         assert.equal(await page.locator('#offers .hub-empty-note').innerText(), 'All 4 offers here are hidden by your minimum value. Lower it to see them.');
-        assert.equal(await page.locator('#hub-action-reason').innerText(), 'Your minimum value hides all 4 offers you could add. Lower it below to add them.');
+        assert.equal(await page.locator('#hub-action-reason').innerText(), 'Your minimum value hides all 4 offers you could add. Lower it under Filter & sort to add them.');
         assert.equal(await page.locator('#add').isDisabled(), true);
         await controls.keep.check();
         assert.equal(requests.length, scanned, 'list options are local');

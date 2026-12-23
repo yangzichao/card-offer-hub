@@ -35,7 +35,6 @@ function renderPanel() {
     panel.getElementById('stop').disabled = !state.busy || state.stopRequested;
     panel.getElementById('status').textContent = state.status;
     panel.getElementById('storage-error').textContent = state.storageError;
-    panel.getElementById('counts').textContent = `${state.offers.length} offers · ${available} available · ${state.selected.size} selected · ${state.confirmed}/${state.total} newly confirmed`;
     renderHubWorkflow(panel, { template: offerWorkflow, readOnly: !SETTINGS.capabilities.activation, count: offerWorkflow.preview().length, skipped: offerWorkflow.skippedCount(), needsScan: state.needsScan, busy: state.busy,
         storageError: state.storageError, coolingDown: Date.now() < state.cooldownUntil,
         progress: state.activeAction === 'add' && state.total ? { completed: state.completed, total: state.total } : null });

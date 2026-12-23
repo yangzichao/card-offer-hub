@@ -28,8 +28,10 @@ function readPublishedSharedRuntime() {
 function readPublishedIssuerSource(identifier) {
     // Include the exact shipped dependency definitions in the existing probe scope.
     // No source compilation, alternative implementation, or standalone artifact.
+    // The dispatcher passes registerIssuerAction; alone, the bank has no hub to offer actions to.
     // A function replacement keeps "$$" and "$&" in the shipped code literal.
-    return readPublishedIssuerBody(identifier).replace("    'use strict';", () => "    'use strict';\n" + readPublishedSharedRuntime());
+    return readPublishedIssuerBody(identifier).replace("    'use strict';",
+        () => "    'use strict';\n    const registerIssuerAction = () => {};\n" + readPublishedSharedRuntime());
 }
 
 module.exports = { readPublishedIssuerSource, readPublishedIssuerBody, readPublishedSharedRuntime };

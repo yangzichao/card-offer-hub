@@ -22,9 +22,13 @@
 
 六家银行使用同一套界面和 **Choose scope → Scan offers → Review & add** 三步流程。搜索只过滤显示，Add all offers 的范围不随搜索改变；跨银行搜索读取统一版中保存的数据。详见[统一操作流程](../../docs/unified-workflow.md)。首次使用，需要在每家银行手动扫描一次；仅安装插件不会自动获取其他银行数据。
 
+## 未用 Credit
+
+点击任一面板的 **Card credits**，查看各张卡还没用完的 statement credit。快到期时每个面板的表头下会提醒。Amex 在自己的页面上点击读取，其他银行手动添加；**Calendar reminders** 可导出日历提醒。详见[未用 Credit 跟踪与提醒](../../docs/credit-tracking.md)。
+
 ## 构建与更新
 
-`userscript.json` 定义唯一安装身份、版本和源码顺序，`src/dispatch.js` 负责本地路由和存储隔离，`src/search/` 读取已有快照并呈现搜索结果。银行清单仅描述模块，不包含版本号。构建器将各银行 IIFE 嵌入唯一安装包，所有银行面板显示同一个发布版本。站点、权限和目录自动合并；`src/` 中遗漏登记的文件会使构建失败。
+`userscript.json` 定义唯一安装身份、版本和源码顺序，`src/dispatch.js` 负责本地路由和存储隔离，`src/search/` 读取已有快照并呈现搜索结果，`src/credits/` 跟踪未用的 credit。银行清单仅描述模块，不包含版本号。构建器将各银行 IIFE 嵌入唯一安装包，所有银行面板显示同一个发布版本。站点、权限和目录自动合并；`src/` 中遗漏登记的文件会使构建失败。
 
 公共模块在外层只定义一次，通过工厂参数连接银行状态。跨银行搜索调用各银行无副作用的快照读取器，保持已有存储键与版本。详见[统一运行架构](../../docs/unified-runtime.md)。
 

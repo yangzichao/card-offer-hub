@@ -3,6 +3,7 @@ const { mkdirSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const { fixture } = require('./helpers/browser-fixture.cjs');
+const { openCardPicker } = require('../helpers/browser-disclosures.cjs');
 
 const outputDirectory = resolve(__dirname, '../../work/browser');
 mkdirSync(outputDirectory, { recursive: true });
@@ -31,6 +32,8 @@ async function run() {
         await page.getByRole('button', { name: 'Minimize Citi panel' }).click();
         await reloadSavedWorkspace(continued);
         await page.getByRole('button', { name: 'Expand Citi panel' }).click();
+        assert.equal(await page.locator('#hub-scope-summary').innerText(), '1 of 2 cards selected');
+        await openCardPicker(page);
         assert.equal(await page.getByRole('searchbox').inputValue(), 'saved query');
         assert.equal(await page.getByRole('checkbox', { name: 'Select Synthetic Card A', exact: true }).isChecked(), true);
         assert.equal(await page.getByRole('checkbox', { name: 'Select Synthetic Card B', exact: true }).isChecked(), false);
@@ -72,6 +75,7 @@ async function run() {
         changedLogin.bankState.cards = ['card-c'];
         await changedLogin.page.getByRole('button', { name: savedName, exact: true }).click();
         await changedLogin.advanceUntil(/do not match this login/);
+        await openCardPicker(changedLogin.page);
         assert.equal(changedLogin.requests.length, 4);
         assert.equal(changedLogin.requests.filter(request => request.url.endsWith('/enrollMerchantOffer')).length, 0);
         assert.equal(await changedLogin.page.getByRole('checkbox', { checked: true }).count(), 1);

@@ -1,11 +1,12 @@
 function hubWorkflowMarkup(scopeMarkup, { bank, template, extraReviewMarkup = '', readOnly = false, offerView = false,
     scanLabel = 'Scan offers', scanDescription = 'Scan to refresh saved offers. Nothing runs until you click.' } = {}) {
     const view = template.view;
+    const scopeContent = `<p class="muted hub-scope-hint">${view.scopeHint}</p>${scopeMarkup}`;
     return `<div class="panel" data-workflow="${template.type}">
       <header><h2></h2><button id="collapse" aria-label="Minimize ${bank} panel" aria-expanded="true">−</button></header>
       <div id="body">
         <section class="hub-step" data-step="scope"><h3>${view.scopeTitle}</h3>
-          <p class="muted hub-scope-hint">${view.scopeHint}</p>${scopeMarkup}</section>
+          ${view.foldsScope ? hubScopePickerMarkup(scopeContent) : scopeContent}</section>
         <section class="hub-step" data-step="review"><h3>${view.offersTitle}</h3>
           <div class="hub-command">
             <div class="actions hub-primary-actions"><button id="scan" aria-label="${scanLabel}" title="${scanDescription}">${scanLabel}</button>
@@ -77,8 +78,8 @@ function renderHubWorkflow(root, { template, count, hasScope = true, needsScan =
 
 // Add has nothing to do only because the small-offer minimum hides every offer.
 function hubSkippedOffersReason(skipped) {
-    return skipped === 1 ? 'Your minimum value hides the 1 offer you could add. Lower it below to add it.'
-        : `Your minimum value hides all ${skipped} offers you could add. Lower it below to add them.`;
+    return skipped === 1 ? 'Your minimum value hides the 1 offer you could add. Lower it under Filter & sort to add it.'
+        : `Your minimum value hides all ${skipped} offers you could add. Lower it under Filter & sort to add them.`;
 }
 function hubRenderSearchControls(root, readOnly = false) {
     const search = root.getElementById('search') || root.getElementById('input-search');

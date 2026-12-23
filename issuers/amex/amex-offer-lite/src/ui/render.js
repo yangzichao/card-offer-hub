@@ -2,9 +2,9 @@ function renderControls() {
     if (!uiElement('btn-detect')) return;
     const coolingDown = Date.now() < state.cooldownUntil;
     const detect = uiElement('btn-detect');
-    detect.disabled = Boolean(state.busy) || state.detected || coolingDown || Date.now() < state.discoveryRetryAt;
-    hubSetActionLabel(detect, 'Detect cards', state.detected ? state.accounts.length : null);
-    detect.classList.toggle('primary', !state.detected);
+    detect.hidden = state.detected;
+    detect.disabled = Boolean(state.busy) || coolingDown || Date.now() < state.discoveryRetryAt;
+    detect.classList.add('primary');
     const refresh = uiElement('btn-refresh-cards');
     refresh.hidden = !state.detected;
     refresh.disabled = Boolean(state.busy) || coolingDown || Date.now() < state.discoveryRetryAt;
@@ -24,6 +24,8 @@ function renderControls() {
     toggle.setAttribute('aria-expanded', String(!state.minimized));
     const remainingSeconds = Math.max(0, Math.ceil((state.cooldownUntil - Date.now()) / 1000));
     uiElement('cooldown').textContent = remainingSeconds ? `Cooling down: ${remainingSeconds}s. Restart manually afterward.` : '';
+    renderHubSessionKeepAliveControl(panelRoot.shadowRoot, amexSessionKeepAlive.getStatus(),
+        { startBlockedReason: state.storageError ? 'Resolve the storage error before keeping the session signed in.' : '' });
 }
 
 function renderStatus() {

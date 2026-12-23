@@ -1,5 +1,6 @@
 const { fixture, script } = require('./helpers/browser-fixture.cjs');
 const { verifyWorkspaceReload } = require('../helpers/browser-workspace.cjs');
+const { openCardPicker } = require('../helpers/browser-disclosures.cjs');
 const assert = require('node:assert/strict');
 const { mkdirSync } = require('node:fs');
 const { resolve } = require('node:path');
@@ -61,6 +62,7 @@ async function main() {
         await reopened.page.getByRole('button', { name: 'Refresh & add offers', exact: true }).click();
         await reopened.advanceUntil(/Finished: 0 offers confirmed added/);
         assert.deepEqual(reopened.requests.slice(startRefresh).map(request => request.accountIdentifier), ['101', '202'], 'refresh includes deselected cards without adding them');
+        await openCardPicker(reopened.page);
         assert.equal(await reopened.page.getByRole('checkbox', { name: 'Select Synthetic Card B · 0000', exact: true }).isChecked(), false);
         await reopened.page.setViewportSize({ width: 390, height: 844 });
         assert.equal(await reopened.page.locator('.panel').evaluate(panel => panel.scrollWidth > panel.clientWidth), false);

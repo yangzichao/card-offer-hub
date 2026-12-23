@@ -5,6 +5,7 @@ const SETTINGS = Object.freeze({
     requestTimeoutMs: 30000,
     savedCardsKey: 'card_offer_hub_amex_saved_cards_v1',
     savedOffersKey: 'card_offer_hub_amex_saved_offers_v1',
+    savedCreditsKey: 'card_offer_hub_amex_saved_credits_v1',
     cooldownKey: 'card_offer_hub_amex_cooldown_v1',
     functionsBase: 'https://functions.americanexpress.com'
 });

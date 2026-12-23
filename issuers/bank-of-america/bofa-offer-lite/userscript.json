@@ -22,6 +22,7 @@
         "ui/panel-drag.js",
         "ui/offer-row.js",
         "ui/task-progress.js",
+        "ui/scope-summary.js",
         "ui/workflow-layout.js",
         "ui/offer-view-controls.js",
         "ui/offer-list-view.js",

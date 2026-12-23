@@ -33,8 +33,7 @@ function renderPanel() {
         ? `Offers last refreshed: ${new Date(state.lastScanAt).toLocaleString()}` : '';
     panel.getElementById('status').textContent = state.status;
     panel.getElementById('storage-error').textContent = state.storageError;
-    const scopeOffers = state.offers.filter(offer => state.selected.has(offer.accountId));
-    panel.getElementById('counts').textContent = `${scopeOffers.filter(offer => offer.status === 'AVAILABLE').length} available · ${scopeOffers.filter(offer => offer.status === 'ENROLLED').length} added`;
+    hubRenderScopeSummary(panel, { selected: state.accounts.filter(card => state.selected.has(card.accountId)).length, total: state.accounts.length });
     const cards = panel.getElementById('cards');
     cards.replaceChildren();
     if (!state.accounts.length) {

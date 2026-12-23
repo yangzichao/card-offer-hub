@@ -21,11 +21,11 @@ function offerGroupCounts(accounts) {
     };
 }
 
-function filteredOfferSummary(groups, plannedCount) {
-    const pairs = groups.flatMap((group) => group.accounts).filter(({ offer }) => offer.status === 'ELIGIBLE');
-    const eligibleCards = new Set(pairs.map(({ account }) => account.token)).size;
-    const completeCards = selectedAccounts().filter((account) => state.scanReports.get(account.token)?.startsWith('Complete')).length;
-    const eligibleGroups = groups.filter((group) => group.accounts.some(({ offer }) => offer.status === 'ELIGIBLE')).length;
-    return `${groups.length} distinct offers · ${eligibleGroups} eligible · ${plannedCount} planned on one card each · ${eligibleCards} eligible cards. `
-        + `Coverage: ${completeCards}/${selectedAccounts().length} cards fully scanned${completeCards < selectedAccounts().length ? ' — counts so far' : ''}.`;
+// The tabs already count offers. This line speaks up only when some selected
+// cards have no complete scan, because those counts can still grow.
+function scanCoverageSummary() {
+    const accounts = selectedAccounts();
+    const completeCards = accounts.filter((account) => state.scanReports.get(account.token)?.startsWith('Complete')).length;
+    return !state.offersByAccount.size || completeCards === accounts.length ? ''
+        : `${completeCards} of ${accounts.length} cards fully scanned — counts so far.`;
 }

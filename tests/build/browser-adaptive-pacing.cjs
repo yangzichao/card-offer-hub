@@ -33,7 +33,7 @@ async function run() {
         await reload();
         assert.equal(requests.length, beforeReload);
         assert.deepEqual(await profile(), learned, 'loading a page does not rewrite its learned profile');
-        const details = page.getByText('Automatic request speed', { exact: true });
+        const details = page.getByText('Speed & logs', { exact: true });
         await details.click();
         assert.ok((await page.locator('#hub-pacing-details').innerText()).includes(`${(learned.currentGapMs / 1000).toFixed(2)}s`));
         mkdirSync('work/browser', { recursive: true });
@@ -53,7 +53,7 @@ async function run() {
         assert.deepEqual(await profile(), limited);
         await page.clock.runFor(601000);
         assert.equal(requests.length, afterLimit, 'cooldown expiry never resumes or retries a request');
-        await page.getByText('Automatic request speed', { exact: true }).click();
+        await page.getByText('Speed & logs', { exact: true }).click();
         const downloadPending = page.waitForEvent('download');
         await page.getByRole('button', { name: 'Save debug log', exact: true }).click();
         const download = await downloadPending;

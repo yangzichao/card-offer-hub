@@ -4,6 +4,7 @@ const { join } = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const { loadScriptRegistry, projectRoot } = require('../../scripts/build/script-registry.cjs');
 const { loadAllInOneManifest } = require('../../scripts/build/all-in-one-manifest.cjs');
+const { openCardPicker } = require('../helpers/browser-disclosures.cjs');
 
 const scripts = loadScriptRegistry();
 const manifest = loadAllInOneManifest(scripts);
@@ -89,6 +90,7 @@ async function run() {
             assert.equal(await page.evaluate(() => window.observerAtPageStart === 'observedChaseFetch'), script.issuer === 'chase');
             if (script.issuer !== 'amex') {
                 assert.equal(await page.locator('.offer').count(), 1, 'saved result restores');
+                await openCardPicker(page);
                 if (!['kroger'].includes(script.issuer)) assert.ok(await page.getByRole('checkbox', { checked: true }).count() > 0, 'saved choice restores');
                 assert.equal(await page.locator('.offer .offer-status').count(), 1, 'every offer row shows its status');
             }
@@ -144,7 +146,9 @@ async function run() {
                 document.body.replaceChildren(document.createElement('main'));
             });
             await page.locator(`[id="${hostId}"]`).waitFor();
-            assert.equal(await page.getByRole('link', { name: `Open ${script.bankLabel} offers`, exact: true }).getAttribute('href'), script.offersUrl);
+            const offersLink = page.getByRole('link', { name: `Open ${script.bankLabel} offers`, exact: true, includeHidden: true });
+            assert.equal(await offersLink.getAttribute('href'), script.offersUrl);
+            assert.equal(await offersLink.isVisible(), !page.url().startsWith(script.offersUrl), 'the link shows only away from the Offers page');
             await page.evaluate(url => history.replaceState({}, '', url), script.offersUrl);
             assert.equal(await page.locator(`[id="${hostId}"]`).count(), 1);
             assert.deepEqual(requests, [], 'SPA navigation and panel repair do not scan');

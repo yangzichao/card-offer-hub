@@ -25,7 +25,7 @@
 
 公共面板和运行器都检查 activation 能力，默认不开放添加。Chase 继续只读。原有 URL 路由、权限白名单、无自动请求和单一发布身份保持不变。
 
-每个银行新增 `snapshots/saved-results.js`，在 `sources` 中登记一次，并通过 `savedResultsSource` 标记。构建器把它包装成独立的只读函数，放进银行目录；不放进需要激活页面才能使用的银行正文。定义读取器不会调用它，也不会访问页面或发送请求。搜索发生时只把带银行前缀的 GM 读取函数传进去。
+每个银行新增 `snapshots/saved-results.js`，在 `sources` 中登记一次，并通过 `savedResultsSource` 标记。构建器把它包装成独立的只读函数，放进银行目录；不放进需要激活页面才能使用的银行正文。定义读取器不会调用它，也不会访问页面或发送请求。搜索发生时只把带银行前缀的 GM 读取函数传进去。Amex 另有同样规则的 `snapshots/saved-credits.js`，由 `savedCreditsSource` 标记，供[未用 Credit 跟踪](credit-tracking.md)读取。
 
 因此搜索可以在任一银行页面读取所有银行的旧快照，不启动其他银行适配器。转换结果只包含展示字段；不复制成第二个数据库。未知 schema、损坏数据只影响对应银行的搜索结果，并保留原存储。
 

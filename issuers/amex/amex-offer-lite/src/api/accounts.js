@@ -1,3 +1,6 @@
+// Same-origin account list. Card detection and the signed-in check both read it.
+const AMEX_MEMBER_URL = 'https://global.americanexpress.com/api/servicing/v1/member';
+
 // Same rule as Amex's own card switcher: a card is canceled when either status
 // list says CANCELED. Canceled cards cannot take offers, so they are never listed.
 function isCanceledAmexAccount(account) {
@@ -5,9 +8,16 @@ function isCanceledAmexAccount(account) {
     return statuses.some(value => typeof value === 'string' && value.toUpperCase() === 'CANCELED');
 }
 
+// An additional cardholder's card shares the primary card's credits. Amex marks
+// it with relationship SUPP, or lists it under the primary card.
+function isSupplementaryAmexAccount(account, nestedUnderPrimary) {
+    const relationship = account.account?.relationship ?? account.relationship;
+    return typeof relationship === 'string' && relationship ? relationship.toUpperCase() !== 'BASIC' : nestedUnderPrimary;
+}
+
 function normalizeAccounts(accountList) {
     const accounts = new Map();
-    function visit(account) {
+    function visit(account, nestedUnderPrimary) {
         if (!account || typeof account !== 'object') return;
         // A canceled basic card can still carry active supplementary cards below.
         if (typeof account.account_token === 'string' && account.account_token && !isCanceledAmexAccount(account)) {
@@ -16,12 +26,13 @@ function normalizeAccounts(accountList) {
             const displayNumber = account.account?.display_account_number || '';
             accounts.set(account.account_token, {
                 token: account.account_token,
-                cardName: [cardType, cardholder, displayNumber ? `(${displayNumber})` : ''].filter(Boolean).join(' · ')
+                cardName: [cardType, cardholder, displayNumber ? `(${displayNumber})` : ''].filter(Boolean).join(' · '),
+                supplementary: isSupplementaryAmexAccount(account, nestedUnderPrimary)
             });
         }
-        if (Array.isArray(account.supplementary_accounts)) account.supplementary_accounts.forEach(visit);
+        if (Array.isArray(account.supplementary_accounts)) account.supplementary_accounts.forEach(nested => visit(nested, true));
     }
-    accountList.forEach(visit);
+    accountList.forEach(account => visit(account, false));
     return [...accounts.values()];
 }
 
@@ -46,7 +57,7 @@ async function detectAccountSnapshot({ forceRefresh = false } = {}) {
         }
     }
     // One fallback or explicit refresh request; never iterate through cards here.
-    const member = await requestJson('https://global.americanexpress.com/api/servicing/v1/member', {
+    const member = await requestJson(AMEX_MEMBER_URL, {
         validateResponse: payload => Array.isArray(payload?.accounts) && normalizeAccounts(payload.accounts).length > 0
     });
     if (!Array.isArray(member?.accounts)) throw new Error('Account-list format was not recognized. Open the Amex Offers page and reload.');

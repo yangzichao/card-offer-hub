@@ -1,5 +1,5 @@
 function hubPacingDetailsMarkup() {
-    return '<details class="muted"><summary aria-label="Automatic request speed details">Automatic request speed</summary><p id="hub-pacing-details"></p><button id="hub-save-debug" aria-label="Save debug log">Save debug log</button><p id="hub-debug-status" role="note">Recent timing and result codes only. No account details or credentials.</p></details>';
+    return '<details id="hub-speed-and-logs" class="muted"><summary aria-label="Request speed and logs">Speed &amp; logs</summary><p id="hub-pacing-details"></p><button id="hub-save-debug" aria-label="Save debug log">Save debug log</button><p id="hub-debug-status" role="note">Recent timing and result codes only. No account details or credentials.</p></details>';
 }
 function renderHubPacingDetails(root, state) {
     const detail = root?.getElementById('hub-pacing-details');

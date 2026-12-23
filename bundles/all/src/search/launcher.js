@@ -1,11 +1,14 @@
-function installHubSearchLauncher(configuration) {
+function installHubSearchLauncher(configuration, issuerActions = {}) {
     let panelHost;
+    // The link is only useful away from the Offers page.
+    const updateOffersLink = root => { root.querySelector('.hub-offers-link').hidden = location.href.startsWith(configuration.offersUrl); };
     const mount = () => {
         const currentHost = document.getElementById(configuration.id) || document.getElementById(`${configuration.id}-ui`);
         if (currentHost) panelHost = currentHost;
         else if (panelHost && document.body) document.body.append(panelHost);
         const root = panelHost?.shadowRoot;
-        if (!root || root.querySelector('.hub-search-launcher')) return;
+        if (!root) return;
+        if (root.querySelector('.hub-search-launcher')) { updateOffersLink(root); return; }
         const header = root.querySelector('header');
         if (!header) return;
         const launcher = hubNode('button', 'Search all banks', 'hub-search-launcher');
@@ -18,11 +21,12 @@ function installHubSearchLauncher(configuration) {
         offers.setAttribute('aria-label', `Open ${configuration.label} offers`);
         const toolbar = hubNode('nav', '', 'hub-toolbar');
         toolbar.setAttribute('aria-label', 'Card Offer Hub shortcuts');
-        toolbar.append(launcher, offers);
+        toolbar.append(launcher, hubMountCredits(root, configuration, issuerActions), offers);
         // Inside the collapsible body, so a minimized panel shrinks to its header.
         const body = root.getElementById('body') || root.getElementById('content');
         if (body) body.prepend(toolbar);
         else header.after(toolbar);
+        updateOffersLink(root);
     };
     const ready = () => {
         mount();

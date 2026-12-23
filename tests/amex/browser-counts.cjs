@@ -77,23 +77,25 @@ async function run() {
         await waitForStatus(page, 'Scan complete: 7/7');
         assert.equal(scanRequests.length, 14);
         assert.equal(new Set(scanRequests.map((request) => request.accountNumberProxy)).size, 7);
-        assert.equal(await page.locator('.card-report').filter({ hasText: /^Complete$/ }).count(), 7);
+        assert.equal(await page.locator('.card-report').count(), 0, 'a complete scan needs no per-card note');
+        assert.equal(await page.locator('#hub-scope-summary').textContent(), '7 of 7 cards selected');
         assert.match(await page.locator('.card').filter({ hasText: 'Test card 0' }).textContent(), /3 eligible · 0 added · 3 total/);
         assert.match(await page.locator('.card').filter({ hasText: 'Test card 3' }).textContent(), /2 eligible · 0 added · 2 total/);
         assert.match(await page.locator('.card').filter({ hasText: 'Test card 6' }).textContent(), /0 eligible · 1 added · 1 total/);
         await showAllOffers(page);
         assert.equal(await page.locator('.offer').count(), 3);
-        assert.match(await page.locator('#offer-summary').textContent(), /3 distinct offers · 3 eligible · 2 planned on one card each · 5 eligible cards/);
+        assert.equal(await page.locator('#offer-summary').textContent(), '', 'the tabs carry the counts once every card is scanned');
+        assert.deepEqual(await page.locator('.hub-view-count').allTextContents(), ['2', '1', '3']);
 
         // An offer two cards already carry is never handed to a third card.
         const settledOffer = page.locator('.offer').filter({ hasText: SHARED_SETTLED_TITLE });
         assert.equal(await settledOffer.locator('.offer-counts').textContent(), 'Eligible on 5 cards · Added on 2 · Seen on 7');
-        assert.match(await settledOffer.locator('.offer-target').textContent(), /^Already on Test card 5 · \(10005\) · no other card will be used/);
+        assert.match(await settledOffer.locator('.offer-target').textContent(), /^Already on Test card 5 · \(10005\)$/);
         assert.equal(await settledOffer.getByRole('button', { name: 'Added', exact: true }).isDisabled(), true);
 
         // A shared offer no card has yet goes to the highest-priority eligible card.
         const openOffer = page.locator('.offer').filter({ hasText: SHARED_OPEN_TITLE });
-        assert.match(await openOffer.locator('.offer-target').textContent(), /^Goes to Test card 0 · \(10000\) · 4 other eligible cards are skipped$/);
+        assert.match(await openOffer.locator('.offer-target').textContent(), /^Goes to Test card 0 · \(10000\)$/);
         const screenshotPath = resolve(__dirname, '../../work/browser');
         mkdirSync(screenshotPath, { recursive: true });
         await page.screenshot({ path: resolve(screenshotPath, 'seven-card-counts.png') });
@@ -107,7 +109,7 @@ async function run() {
         await page.waitForFunction(() => document.getElementById('amex-offer-lite-ui').shadowRoot.querySelector('.card').textContent.includes('Test card 3'));
         assert.deepEqual(await page.locator('.card-rank').allTextContents(), ['1', '2', '3', '4', '5', '6', '7']);
         assert.equal(scanRequests.length, 14, 'reordering must not call APIs');
-        assert.match(await openOffer.locator('.offer-target').textContent(), /^Goes to Test card 3 · \(10003\) · 4 other eligible cards are skipped$/);
+        assert.match(await openOffer.locator('.offer-target').textContent(), /^Goes to Test card 3 · \(10003\)$/);
         assert.match(await page.locator('.offer').filter({ hasText: CARD_ZERO_TITLE }).locator('.offer-target').textContent(),
             /^Goes to Test card 0 · \(10000\)$/, 'a card-exclusive offer stays on its own card');
         await page.screenshot({ path: resolve(screenshotPath, 'priority-allocation.png') });
@@ -129,7 +131,7 @@ async function run() {
         assert.ok(enrollmentRequests[1].startedAt - enrollmentRequests[0].startedAt >= 1000);
         await waitForStatus(page, 'Enrollment complete. 2 offers added');
         assert.equal(await openOffer.locator('.offer-counts').textContent(), 'Eligible on 4 cards · Added on 1 · Seen on 5');
-        assert.match(await openOffer.locator('.offer-target').textContent(), /^Already on Test card 3 · \(10003\) · no other card will be used/);
+        assert.match(await openOffer.locator('.offer-target').textContent(), /^Already on Test card 3 · \(10003\)$/);
 
         // Nothing is left to add, so the button is disabled and a rerun sends nothing.
         assert.equal(await page.getByRole('button', { name: 'Add all offers', exact: true }).isDisabled(), true);

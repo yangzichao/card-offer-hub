@@ -51,7 +51,7 @@ function createHarness(respond, options = {}) {
         recordWorkspaceScan, workspaceScopeFingerprint, normalizeAccounts, normalizeOffers,
         retryAfterMilliseconds, restorePacing, requestJson, detectCards, setCardSelected,
         scanOffers, addAllOffers, refreshAllCardsAndOffers, refreshAndAddOffers, addSavedOffers, stopRun, buildChaseClickRequest, readChaseClickParameters, offerWorkflow, captureSessionRequest, captureSessionResponse,
-        sessionHeaders, currentSession, getCapturedAccountsPayload, buildOffersRequest, installSessionObserver };})();`;
+        sessionHeaders, currentSession, getCapturedAccountsPayload, buildOffersRequest, installSessionObserver, chaseSessionKeepAlive, toggleSessionKeepAlive };})();`;
     if (!source.includes(marker)) throw new Error('Missing test initialization boundary');
     runInNewContext(source.slice(0, source.indexOf(marker)) + probe, context);
     if (options.seedSession !== false) {

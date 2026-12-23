@@ -1,5 +1,11 @@
 const SAVED_CARDS_SCHEMA_VERSION = 2;
 
+// "supplementary" joined the snapshot later. A card saved without it keeps no
+// flag, so the credit check knows it still has to look the role up.
+function savedCardFields({ token, cardName, supplementary }) {
+    return { token, cardName, ...(typeof supplementary === 'boolean' ? { supplementary } : {}) };
+}
+
 function validateSavedCards(snapshot) {
     if (!snapshot || ![1, SAVED_CARDS_SCHEMA_VERSION].includes(snapshot.schemaVersion) || typeof snapshot.detected !== 'boolean' ||
         !Array.isArray(snapshot.accounts) || !Array.isArray(snapshot.whitelist)) {
@@ -18,7 +24,7 @@ function validateSavedCards(snapshot) {
         throw new Error('Saved card settings are incomplete or invalid.');
     }
     return {
-        accounts: snapshot.accounts.map(({ token, cardName }) => ({ token, cardName })),
+        accounts: snapshot.accounts.map(savedCardFields),
         whitelist: new Set(snapshot.whitelist),
         cardPriority: priorityOrder,
         detected: snapshot.detected
@@ -37,7 +43,7 @@ function persistCardSettings() {
         GM_setValue(SETTINGS.savedCardsKey, {
             schemaVersion: SAVED_CARDS_SCHEMA_VERSION,
             detected: state.detected,
-            accounts: state.accounts.map(({ token, cardName }) => ({ token, cardName })),
+            accounts: state.accounts.map(savedCardFields),
             whitelist: [...state.whitelist],
             priorityOrder: normalizeCardPriority()
         });

@@ -102,6 +102,11 @@ function readScriptManifest(toolDirectory) {
     if (savedResultsSource && !sources.includes(savedResultsSource)) {
         throw new Error(`${manifestPath}: savedResultsSource must be listed in sources.`);
     }
+    // Optional: only a bank whose card credits can be read declares it.
+    const savedCreditsSource = manifest.savedCreditsSource || null;
+    if (savedCreditsSource && (!sources.includes(savedCreditsSource) || savedCreditsSource === savedResultsSource)) {
+        throw new Error(`${manifestPath}: savedCreditsSource must be its own file listed in sources.`);
+    }
     const capabilities = manifest.capabilities || null;
     if (capabilities && (typeof capabilities.activation !== 'boolean' || !['card', 'account'].includes(capabilities.scope))) {
         throw new Error(`${manifestPath}: capabilities must declare activation and card/account scope.`);
@@ -137,6 +142,7 @@ function readScriptManifest(toolDirectory) {
         sharedModules: resolvedSharedModules,
         workflow: manifest.workflow,
         savedResultsSource,
+        savedCreditsSource,
         capabilities,
         sources,
         manifestPath,

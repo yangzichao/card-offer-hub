@@ -6,6 +6,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright')
 const { rawOffer, hubResponse, confirmation } = require('./fixtures/synthetic-offers.cjs');
 const { createBrowserStorageFixture } = require('./helpers/browser-storage.cjs');
 const { showAllOffers } = require('../helpers/browser-offer-view.cjs');
+const { openCardPicker } = require('../helpers/browser-disclosures.cjs');
 
 const projectRoot = resolve(__dirname, '../..');
 const userscript = readPublishedIssuerSource('amex-offer-lite');
@@ -64,7 +65,7 @@ async function run() {
         // Card discovery finishes asynchronously after the click handler returns.
         await page.getByRole('checkbox', { name: /Whitelist Platinum/ }).waitFor();
         assert.equal(await page.getByRole('checkbox').count(), 2);
-        assert.equal(await page.getByRole('button', { name: 'Detect cards', exact: true }).isDisabled(), true);
+        assert.equal(await page.getByRole('button', { name: 'Detect cards', exact: true }).count(), 0, 'detecting is done; Refresh cards replaces it');
         assert.equal(await page.getByRole('button', { name: 'Scan offers', exact: true }).isDisabled(), true);
         await page.getByRole('checkbox', { name: /Whitelist Gold/ }).check();
         assert.equal(requests.length, 0, 'whitelist editing must not call APIs');
@@ -95,7 +96,9 @@ async function run() {
         // Removing the panel simulates a SPA replacing the page body.
         const requestCountBeforeRemount = requests.length;
         await page.evaluate(() => document.getElementById('amex-offer-lite-ui').remove());
-        await page.getByRole('button', { name: 'Detect cards', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Scan offers', exact: true }).waitFor();
+        assert.equal(await page.locator('#hub-scope-summary').innerText(), '1 of 2 cards selected', 'the picker folds once a selection exists');
+        await openCardPicker(page);
         assert.equal(await page.getByRole('checkbox', { name: /Whitelist Gold/ }).isChecked(), true);
         assert.equal(requests.length, requestCountBeforeRemount);
 

@@ -1,13 +1,13 @@
 // Call only while holding a request slot. Same-offer enrollments share one slot;
 // scan requests and different offers each acquire their own slot.
-async function sendJsonRequest(url, { body, accountToken, source = 'WEB', observe = () => {}, validateResponse = () => {} } = {}) {
+async function sendJsonRequest(url, { body, accountToken, source = 'WEB', headers: endpointHeaders, observe = () => {}, validateResponse = () => {} } = {}) {
     requireActiveRequest();
     if (accountToken) assertWhitelisted(accountToken);
     let timeoutId;
     try {
         const controller = new AbortController();
         timeoutId = setTimeout(() => controller.abort(), SETTINGS.requestTimeoutMs);
-        const headers = { Accept: 'application/json', 'ce-source': source, 'one-data-correlation-id': crypto.randomUUID() };
+        const headers = { ...(endpointHeaders || { Accept: 'application/json', 'ce-source': source, 'one-data-correlation-id': crypto.randomUUID() }) };
         if (body) headers['Content-Type'] = 'application/json';
         const response = await fetchTreatingNetworkErrorAsRateLimit(url, {
             method: body ? 'POST' : 'GET', credentials: 'include', headers,

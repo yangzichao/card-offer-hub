@@ -2,7 +2,7 @@
 
 本银行功能随 [Card Offer Hub 统一安装包](../../../bundles/all/README.md) 发布。
 
-American Express 网页中的 Tampermonkey 工具。卡片检测、扫描和添加都由按钮触发，没有任何定时器会自己发请求。
+American Express 网页中的 Tampermonkey 工具。卡片检测、扫描和添加都由按钮触发，页面加载后不会自己发请求。唯一的定时请求是点了 **Keep me signed in for 1 hour** 之后的保持登录：每 4 分钟读一次账户列表，60 分钟后自动停止，见[保持登录](../../../docs/session-keep-alive.md)。
 
 添加规则：**一个 Offer 只加到一张卡**。多张卡都能加的 Offer 归你排在最前面、且当前 eligible 的那张；只有某一张卡才有的 Offer 就加到那张卡。
 所有请求严格串行发送。
@@ -27,7 +27,7 @@ American Express 网页中的 Tampermonkey 工具。卡片检测、扫描和添�
 2. **Scan offers**：手动扫描或刷新 whitelist 内卡片的 Offer，分别读取 Offers Hub 的可添加列表和已添加列表，保留返回的所有页及非登记类信息 Offer。结果会保存；下次打开先显示已有数据，需要更新时再点击这个按钮。搜索只过滤显示，不改变扫描或 Add all offers 的范围。
 3. **Add all offers**：一次点击，把计划里的每个 Offer 按顺序加完，中途不用管。每个 Offer 只发一个请求，两个请求之间至少 0.5 秒。
 
-扫描和添加时锁定卡片选择和排序，防止执行范围在中途变化。每张卡显示 Pending、Scanning、Complete 或 Incomplete。失败和部分结果不会伪装成扫描成功，未完整扫描的卡片不能发起添加。
+扫描和添加时锁定卡片选择和排序，防止执行范围在中途变化。卡片行会标出 Pending、Scanning 或 Incomplete，扫描完整的不再另写。失败和部分结果不会伪装成扫描成功，未完整扫描的卡片不能发起添加。
 
 卡片发生变化时，点击独立的 **Refresh cards**：只重新请求一次账户列表，遵守同一请求间隔。保留已有卡片的 whitelist、排序和 Offer，新卡默认不勾选、排在最后，不会插到你已经排好的卡前面；暂时缺失的卡片保留选择、名次及结果但不扫描，重新出现后回到原位。刷新失败保留旧列表和选择。普通网页刷新不会触发此操作。
 
@@ -36,7 +36,7 @@ American Express 网页中的 Tampermonkey 工具。卡片检测、扫描和添�
 ## 卡片优先级
 
 - 排序一次就够了，和 whitelist 存在同一份 Tampermonkey 快照里，刷新和下次访问直接恢复。拖动手柄或按 ↑ / ↓ 都是同一个操作，触摸屏和键盘用按钮。
-- 多张卡都 eligible 的同一个 Offer，只加到排得最靠前的那张；其他卡在 Offer 卡片上显示为 skipped，它们自己的记录不动。
+- 多张卡都 eligible 的同一个 Offer，只加到排得最靠前的那张；其他卡自己的记录不动。
 - 只有一张卡有的 Offer 永远加到那张卡，和名次无关。
 - 某个 Offer 已经在任意一张 whitelist 卡上是 added，或者上次发出后还是 UNCONFIRMED，就不会再加到别的卡上；要重新判断先重新扫描。
 - Amex 回答这个 Offer 已经加在你的另一张卡上（`PZN4107`）时，记为 **On another card**，同样不会再分配给别的卡。
@@ -46,7 +46,7 @@ American Express 网页中的 Tampermonkey 工具。卡片检测、扫描和添�
 ## 保存 Offer 与手动刷新
 
 - 保存每张卡的 Offer 列表、eligible/added 等登记状态、扫描完整性和扫描时间。刷新页面直接恢复，跨卡分组和统计同时恢复；没有自动扫描、后台更新或缓存到期清空。
-- 已完整扫描的保存结果可以直接手动登记，无需先重新扫描。每张卡及结果区显示 Last scan，方便自行决定何时更新。
+- 已完整扫描的保存结果可以直接手动登记，无需先重新扫描。结果区显示 Last scan，每张卡的扫描时间在悬停提示里，方便自行决定何时更新。
 - 手动刷新保留屏幕上的旧结果，逐卡成功后替换。网络错误或列表解析不完整时保留该卡旧数据和旧时间，并标记 Incomplete；首次扫描的部分结果也会保存，不能冒充完整扫描参与登记。
 - 每次添加前先保存待确认状态，响应回来后立即保存结果。中途刷新页面不会把已发送但尚未确认的添加恢复成可重复添加的 eligible，而是显示 UNCONFIRMED，待手动扫描核实；UNCONFIRMED 同时会挡住这个 Offer 落到别的卡上。无法保存待确认状态时不会发送任何请求。
 
@@ -54,10 +54,10 @@ American Express 网页中的 Tampermonkey 工具。卡片检测、扫描和添�
 
 - 卡片下方显示 **eligible / added / total**，按这张卡的全部扫描结果统计，不随搜索框变化。
 - 条件相同的 Offer 跨卡合并；不同卡上的不同 Offer ID 保留用于各自登记，奖励或条款不同的活动不会仅因同名就被合并。
-- 每个合并 Offer 显示 **Eligible on N cards / Added on N / Seen on N**，按不同卡片计数。
-- 搜索后的汇总只统计当前可见的独立 Offer、eligible Offer、可添加 Offer 和 eligible 卡片数。**Add all offers** 按钮上的数字单独统计全部已选卡片中的添加计划，不随搜索改变。
+- 每个合并 Offer 显示 **Eligible on N cards / Added on N / Seen on N**，按不同卡片计数；点开可看每张卡的状态。
+- To add / Added / All 的计数随搜索变化。**Add all offers** 按钮上的数字单独统计全部已选卡片中的添加计划，不随搜索改变。
 - 每个 Offer 卡片写明它会加到哪张卡（Goes to …），或者已经在哪张卡上（Already on …）；Amex 表示已在另一张卡上时显示 *Amex says it is already on another of your cards*。
-- 不完整扫描显示 **Observed so far**，总览显示扫描覆盖率。尚未扫描的卡片不会显示为零 eligible。
+- 不完整扫描显示 **Observed so far**，列表上方写明几张卡已扫描完整。尚未扫描的卡片不会显示为零 eligible。
 
 ## 请求节奏与停止
 
@@ -81,6 +81,10 @@ American Express 网页中的 Tampermonkey 工具。卡片检测、扫描和添�
 一次请求处理一张卡，响应后的间隔按 Amex 反馈自动调整，首次为 1 秒、最低 0.5 秒，限流后使用更慢的间隔。单个 Offer 被拒或未确认会记录后继续下一个，不会重发同一个 Offer；连续 3 个未确认会暂停。Activity 记录这轮计划的 Offer 数、涉及的卡数、登记接口以及每次的 isEnrolled 结果和简短的 explanationCode。信息类 Offer 保留在列表中供查看，永远不会被添加。
 
 登记协议依据 HAR 中实际成功的 Card 接口请求。一个 Offer 只加一张卡是当前设计行为。协议本身仍未在当前账户上现场验证。完整差异与证据见 [登记对照说明](../../../docs/amex-enrollment-comparison.md)。
+
+## 未用 Credit
+
+点 **Card credits → Check Amex credits**，读取已选主卡的 statement credit 余额和到期日，每张卡一个只读请求；附属卡和主卡共用 credit，不重复查。快到期时面板表头下会提醒。接口依据来自公开项目，尚未在真实账户上验证。详见[未用 Credit 跟踪与提醒](../../../docs/credit-tracking.md)。
 
 ## 数据与验证
 
